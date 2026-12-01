@@ -10,28 +10,34 @@ viram recusa declarada, nunca excecao crua e nunca resultado inventado.
 """
 import json
 import os
-import subprocess
+import urllib.error
+import urllib.parse
+import urllib.request
 
 from .errors import Refusal
 
 IBM_BASE = "https://quantum.cloud.ibm.com/api/v1"
 # CRN da instancia de quantum-computing; pode ser sobrescrito por IBM_CRN
-IBM_CRN_PADRAO = ("crn:v1:bluemix:public:quantum-computing:us-east:"
-                  "a/95c41207c62e44b4836797c50afa51b8:52de7392-9adb-443b-9b46-ea0b88a0145f::")
-IBM_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-          "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+# User-Agent honesto: identifica o cliente e o projeto. Falsificar navegador
+# nao e necessario para a API e esconde de quem e a chamada.
+IBM_UA = "isthmus/0.1.1 (+https://github.com/SerenaSolutions/isthmus)"
 
 
-def _curl(metodo, url, cabecalhos, corpo=None, timeout=90):
-    args = ["curl", "-s", "-w", "\n%{http_code}", "-m", str(timeout), "-X", metodo, url]
+def _http(metodo, url, cabecalhos, corpo=None, timeout=90):
+    """HTTP por urllib. Cabecalhos e segredo ficam na requisicao, nunca em argv."""
+    dados = json.dumps(corpo).encode("utf-8") if corpo is not None else None
+    req = urllib.request.Request(url, data=dados, method=metodo)
     for k, v in cabecalhos.items():
-        args += ["-H", f"{k}: {v}"]
-    if corpo is not None:
-        args += ["-H", "content-type: application/json", "-d", json.dumps(corpo)]
-    saida = subprocess.run(args, capture_output=True, text=True, timeout=timeout + 15)
-    partes = saida.stdout.rsplit("\n", 1)
-    texto = partes[0] if len(partes) == 2 else ""
-    codigo = int(partes[1]) if len(partes) == 2 and partes[1].strip().isdigit() else 0
+        req.add_header(k, v)
+    if dados is not None:
+        req.add_header("content-type", "application/json")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            texto, codigo = r.read().decode("utf-8", "replace"), r.status
+    except urllib.error.HTTPError as e:
+        texto, codigo = e.read().decode("utf-8", "replace"), e.code
+    except Exception as e:
+        return 0, {"bruto": f"{type(e).__name__}: {e}"}
     try:
         return codigo, json.loads(texto or "{}")
     except json.JSONDecodeError:
@@ -79,24 +85,30 @@ def _ibm_token():
     chave = os.environ.get("IBM_API_KEY")
     if not chave:
         raise Refusal("ISTH-BUDGET", "IBM_API_KEY ausente")
-    saida = subprocess.run(
-        ["curl", "-s", "-X", "POST", "https://iam.cloud.ibm.com/identity/token",
-         "-H", "content-type: application/x-www-form-urlencoded",
-         "--data-urlencode", "grant_type=urn:ibm:params:oauth:grant-type:apikey",
-         "--data-urlencode", f"apikey={chave}",
-         "--data-urlencode", "response_type=cloud_iam"],
-        capture_output=True, text=True, timeout=60)
+    corpo = urllib.parse.urlencode({
+        "grant_type": "urn:ibm:params:oauth:grant-type:apikey",
+        "apikey": chave,
+        "response_type": "cloud_iam",
+    }).encode("utf-8")
+    req = urllib.request.Request("https://iam.cloud.ibm.com/identity/token",
+                                 data=corpo, method="POST")
+    req.add_header("content-type", "application/x-www-form-urlencoded")
+    req.add_header("Accept", "application/json")
     try:
-        token = json.loads(saida.stdout)["access_token"]
+        with urllib.request.urlopen(req, timeout=60) as r:
+            token = json.loads(r.read().decode("utf-8"))["access_token"]
     except Exception:
-        raise Refusal("ISTH-BUDGET", "credencial IBM recusada pelo IAM")
+        raise Refusal("ISTH-BUDGET", "credencial IBM recusada pelo IAM") from None
     return token
 
 
 def _ibm(caminho, metodo="GET", corpo=None):
     token = _ibm_token()
-    crn = os.environ.get("IBM_CRN") or IBM_CRN_PADRAO
-    return _curl(metodo, f"{IBM_BASE}{caminho}",
+    crn = os.environ.get("IBM_CRN")
+    if not crn:
+        raise Refusal("ISTH-BUDGET",
+                      "IBM_CRN ausente: a instancia do operador precisa ser declarada")
+    return _http(metodo, f"{IBM_BASE}{caminho}",
                  {"Authorization": f"Bearer {token}", "Service-CRN": crn,
                   "IBM-API-Version": "2025-05-01", "Accept": "application/json",
                   "User-Agent": IBM_UA}, corpo)

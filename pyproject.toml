@@ -24,6 +24,14 @@ classifiers = [
 ]
 dependencies = []
 
+[project.optional-dependencies]
+# ibm_executar_circuito() imports qiskit for transpile and qasm3. The core is
+# dependency-free by design: the four primitive-shaped modules take injected
+# callables and import no qiskit, so qiskit stays optional.
+qiskit = ["qiskit>=2.0"]
+qbraid = ["qbraid[runtime]"]
+dev = ["pytest>=8"]
+
 [project.urls]
 Homepage = "https://github.com/SerenaSolutions/isthmus"
 Repository = "https://github.com/SerenaSolutions/isthmus"

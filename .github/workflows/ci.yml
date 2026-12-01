@@ -61,3 +61,33 @@ jobs:
           nomes=[t['name'] for t in r['result']['tools']]
           assert 'isthmus_verify' in nomes, nomes
           print('ferramentas:', len(nomes))"
+
+  caminho_qiskit:
+    # O caminho Qiskit nunca era exercitado pela CI. Este job instala o extra e
+    # roda a suite com qiskit presente, sem rede e sem credencial: prova que o
+    # contrato existe e que a recusa por falta de credencial e declarada.
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar com o extra qiskit
+        run: pip install -e ".[qiskit]"
+      - name: qiskit disponivel e modulos de primitiva importam
+        run: python -c "import qiskit; from isthmus import sampler, estimator, transpile, mitigation; print('qiskit', qiskit.__version__)"
+      - name: Suite completa com qiskit instalado
+        run: python -m unittest discover -s tests -v
+      - name: Recusa declarada sem credencial
+        run: |
+          python -c "
+          from isthmus import adaptadores
+          from isthmus.errors import Refusal
+          try:
+              adaptadores.ibm_dispositivos()
+          except Refusal:
+              print('recusa declarada: sem credencial')
+          else:
+              raise SystemExit('deveria recusar sem IBM_API_KEY')
+          "
