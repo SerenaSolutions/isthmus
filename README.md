@@ -61,10 +61,13 @@ confere não precisa da camada que decide.
 | Clássico puro | Ramp, Shutter, Canonize, Fringe, Refase | implementado e testado |
 | Híbrido | Sampler, Estimator com Alignment Two, Mitigation audit, Budget, Transpile audit | implementado como contrato |
 | Ponta quântica | Prepare, Evolve, Measure, Reset, Flow, Characterize | implementado como fluxo local |
-| Ponte com backend real | as cinco responsabilidades híbridas | **planejado** |
+| Ponte com backend real | as cinco responsabilidades híbridas | **implementado** |
 
-A ponte com QPU e simulador externo não está implementada. Nenhum adaptador foi
-conectado, e este README não afirma o contrário.
+A ponte com QPU e simulador externo está implementada em `isthmus/adaptadores.py`:
+dois lados, qBraid (simulador) e IBM (QPU real pela API v1), cada um com código de
+recusa próprio. As execuções reais estão documentadas em `docs/EVIDENCIAS_QPU.md`,
+com job id e data. Credencial ausente, saldo zero ou dispositivo offline viram
+recusa declarada, nunca resultado inventado.
 
 ## As duas etapas do verificador
 
