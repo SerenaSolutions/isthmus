@@ -102,7 +102,7 @@ O provedor QuanSo depende do pacote `quanso` mais o repositório clonado. Para n
 depender da máquina de quem chama, existe `Dockerfile.quanso`:
 
 ```bash
-docker build -f Dockerfile.quanso --build-arg GITHUB_TOKEN=... -t isthmus-quanso .
+DOCKER_BUILDKIT=1 docker build -f Dockerfile.quanso --secret id=github_token,env=GITHUB_TOKEN -t isthmus-quanso .
 docker run -i isthmus-quanso        # fala MCP por stdio
 ```
 

@@ -1,5 +1,10 @@
+# syntax=docker/dockerfile:1
 # Imagem para o provedor quanso_status do isthmus-mcp.
-# Fecha a dependencia do provedor: pacote quanso + repositorio clonado.
+#
+# CREDENCIAL: o token entra por secret do BuildKit, nunca por ARG.
+# ARG fica gravado nos metadados da imagem e aparece em `docker history`.
+# O clone tambem nao pode guardar o token: a URL e reescrita e o .git e apagado,
+# porque o valor com token ficaria em /opt/quanso-os/.git/config.
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -8,14 +13,20 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 RUN apt-get update && apt-get install -y --no-install-recommends git && apt-get clean
 
-# O repositorio do QuanSo e privado: o token entra por build-arg e NAO fica na imagem.
-ARG GITHUB_TOKEN
-RUN git clone --depth 1 "https://x-access-token:${GITHUB_TOKEN}@github.com/SerenaSolutions/quanso-os.git" "$QUANSO_OS_DIR"
+# O repositorio do QuanSo e privado. O secret existe apenas durante este RUN.
+RUN --mount=type=secret,id=github_token \
+    git clone --depth 1 \
+      "https://x-access-token:$(cat /run/secrets/github_token)@github.com/SerenaSolutions/quanso-os.git" \
+      "$QUANSO_OS_DIR" && \
+    git -C "$QUANSO_OS_DIR" remote set-url origin https://github.com/SerenaSolutions/quanso-os.git && \
+    git -C "$QUANSO_OS_DIR" config --unset-all http.https://github.com/.extraheader || true
+
+# Sem historico nem credencial dentro da imagem.
+RUN rm -rf "$QUANSO_OS_DIR/.git"
 
 WORKDIR /opt
 COPY . /opt/isthmus
 RUN pip install --no-cache-dir /opt/isthmus && pip install --no-cache-dir -e "$QUANSO_OS_DIR"
 
-# O provedor roda o QuanSo de dentro do proprio diretorio.
 WORKDIR /opt/quanso-os
 ENTRYPOINT ["isthmus-mcp"]
