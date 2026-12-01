@@ -31,7 +31,7 @@ documento não redefine escopo: aplica a regra a quem está dentro.
 | 3 | catálogo fechado de recusas | `ISTH-*` no isthmus; `ZYQL-*` propostos para o runtime |
 | 4 | nenhuma exceção crua na fronteira | `tools/roda_bugs.py` roda em 3 s e reprova |
 | 5 | documento cita só o verificado | radar marca o não verificado item por item |
-| 6 | credencial nunca em chat nem em log | token entra por build-arg ou variável de ambiente |
+| 6 | credencial nunca em chat nem em log | token entra por secret do BuildKit ou variável de ambiente |
 | 7 | vocabulário não pode divergir do código | `nomenclature.validate()` importa cada alvo |
 | 8 | nome e contagem conferidos na fonte | README, About e CHANGELOG alinhados ao PyPI |
 

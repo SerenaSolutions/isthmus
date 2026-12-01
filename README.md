@@ -93,7 +93,7 @@ isthmus-mcp          # transporte stdio, JSON-RPC 2.0
 | `isthmus_nomenclature` | devolve fases, contratos e códigos de recusa |
 
 Recusa chega ao agente como `isError` com código `ISTH-*`, nunca como traceback. O
-manifesto de registro está em `server.json`, e nove testes falam o protocolo por
+manifesto de registro está em `server.json`, e dezesseis testes falam o protocolo por
 subprocesso em `tests/test_mcp.py`.
 
 ### Rodar o `quanso_status` fora desta máquina
@@ -106,7 +106,7 @@ DOCKER_BUILDKIT=1 docker build -f Dockerfile.quanso --secret id=github_token,env
 docker run -i isthmus-quanso        # fala MCP por stdio
 ```
 
-O token entra como build-arg, porque o repositório do QuanSo é privado. A imagem
+O token entra como secret do BuildKit, porque o repositório do QuanSo é privado. A imagem
 *não foi construída*: `docker` não está instalado neste ambiente. Ela está escrita
 e não verificada, e assim fica declarado.
 
