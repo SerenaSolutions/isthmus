@@ -21,7 +21,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 | zephirum | ponteiro, CI verde, último commit 7dae070 em 20/11 | livre | nenhuma | medido 01/12 |
 | qsr-crypto-gate | CI verde, último commit 59f1cd7 em 21/11 | livre | nenhuma | medido 01/12 |
 | imutq | CI verde, último commit 88506ec em 20/11 | livre | nenhuma | medido 01/12 |
-| zq-gate | CI verde, último commit 0c73d78 em 01/11 | livre | nenhuma | medido 01/12 |
+| zq-gate | `ZQG_MODE=verify-receipts` sem pasta `experiments/` imprime ALL PASS e sai 0; modo desconhecido (`xyz`) tambem sai 0. Verde falso medido 01/12 20:0x | travado | Fabrica de Aplicacoes Derivadas, 01/12 20:05 | medido 01/12: `ZQG_MODE=xyz python3 src/battery_ci.py` -> exit 0 com 'ALL PASS'; recibo real em `poc/` nunca verificado |
 | zq-ir | CI verde, último commit a9e09e1 em 10/11 | livre | nenhuma | medido 01/12 |
 | zqea-guardian | CI verde, último commit 1b3935b em 01/11 | livre | nenhuma | medido 01/12 |
 | zqea-seal | CI verde, último commit 9f8cbab em 01/11 | livre | nenhuma | medido 01/12 |
@@ -34,7 +34,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 
 ## Travas
 
-Nenhuma ativa nesta medição. A trava do isthmus foi liberada no commit da fila de 01/12 13:1x, com item concluído.
+zq-gate: Fabrica de Aplicacoes Derivadas desde 01/12 20:05, item: verde falso em `verify-receipts` e em modo desconhecido. Expira em 02/12 02:05 (R2). A trava do isthmus foi liberada no commit da fila de 01/12 13:1x, com item concluído.
 
 ## Ordem do dia
 
