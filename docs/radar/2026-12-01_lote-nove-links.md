@@ -1,56 +1,34 @@
 ---
-title: Lote de nove links lidos em 30/11 e 01/12
-summary: Nove links colados pela mantenedora entre 30/11 e 01/12, com o que cada um oferece e o que permanece não verificado. Dois têm consequência prática, os outros sete são leitura.
+title: Lote de nove links, triado: três mantidos e seis descartados
+summary: Dos nove links lidos em 30/11 e 01/12, três têm consequência prática e ficam registrados com fonte; seis foram descartados por serem leitura sem ação, com o motivo em uma linha cada.
 ---
 
-# Lote de nove links
+# Lote de nove links, triado
 
-Regra aplicada: a página foi lida, então o conteúdo existe. Número citado por post
-de terceiro e não conferido na fonte primária fica marcado como NÃO VERIFICADO.
+Regra aplicada: fica o que muda decisão ou serve de evidência. O resto é descartado
+com motivo, para não inflar o radar. Nenhum número de terceiro foi conferido na
+fonte primária, então todos os valores abaixo estão marcados como NÃO VERIFICADO.
 
-## 1. Guia de agentes da Anthropic (X, Beltran Montsur)
+## Mantidos
 
-https://x.com/bmontsur/status/2126721436828270679
-
-Oferece: guia em vídeo de 37 minutos sobre construção de agentes que automatizam
-processos. Valor de referência, nada acionável direto.
-NÃO VERIFICADO: duração e autoria do material original da Anthropic.
-
-## 2. NIST, verificação de posição quântica
-
-https://www.linkedin.com/posts/nist-researchers-have-demonstrated-a-new-share-7531559699968733184-U5__/
-
-Oferece: prova de localização física como credencial, com duas estações e fótons
-emaranhados. É o precedente mais próximo da tese do ecossistema: verificação por
-física, não por declaração.
-NÃO VERIFICADO: DOI 10.1038/s41586-026-11247-3 e a distância de 195 m não foram
-conferidos no Crossref nem no artigo.
-
-## 3. Google Modern Web Guidance
+### 1. Google Modern Web Guidance
 
 https://www.linkedin.com/posts/lucasalbuquerquecode_o-google-abriu-um-reposit%C3%B3rio-que-corrige-share-7532911373052178433-XkhT/
 
 Oferece: repositório que publica uma skill com dados de compatibilidade de
-navegador para agentes de código. É o modelo de publicação de skill que o ZYQL
-deveria seguir.
+navegador para agentes de código. Modelo direto para publicar o ZYQL como skill.
 NÃO VERIFICADO: contagem de estrelas citada no post.
 
-## 4. Link quântico em espaço livre
+### 2. NIST, verificação de posição quântica
 
-https://www.linkedin.com/posts/free-space-quantum-link-reaches-78-interference-share-7533132033519263744-EPij/
+https://www.linkedin.com/posts/nist-researchers-have-demonstrated-a-new-share-7531559699968733184-U5__/
 
-Oferece: emaranhamento sobrevivendo à turbulência atmosférica, com violação de
-Bell-CHSH em 10,2 km. Contexto de rede quântica.
-NÃO VERIFICADO: os 78% de visibilidade e a instituição responsável.
+Oferece: prova de localização física como credencial, com fótons emaranhados entre
+duas estações. Precedente científico mais próximo da tese do ecossistema:
+verificação por física, não por declaração.
+NÃO VERIFICADO: DOI 10.1038/s41586-026-11247-3 e a distância de 195 m.
 
-## 5. Anderson Santos, PhD, boletim de novembro
-
-https://www.linkedin.com/posts/professoranderson_ugcPost-7532512182966673408-prue/
-
-Oferece: resumo de notícias sobre Majoranas e ataques a infraestrutura militar.
-Valor de radar, não de evidência. Sem fonte primária no post.
-
-## 6. Quantum Zeitgeist, gates topológicos em Delft
+### 3. Quantum Zeitgeist, gates topológicos em Delft
 
 https://www.linkedin.com/posts/qubits-share-7533142167309996034-Q3pB/
 
@@ -58,32 +36,14 @@ Oferece: fidelidade de 98,8% em gate de um qubit em plataforma topológica com
 modos de borda quirais. Único dos nove com número de laboratório e artigo linkado.
 NÃO VERIFICADO: o valor de 98,8% não foi conferido no artigo.
 
-## 7. Anderson Santos, PhD, segundo boletim
+## Descartados, com motivo
 
-https://www.linkedin.com/posts/professoranderson_ugcPost-7532792906357829633-94X3/
+1. Guia de agentes da Anthropic no X: vídeo de referência, sem material escrito, nada acionável
+2. Link quântico em espaço livre, 78% em 10,2 km: contexto de rede quântica, fora do escopo atual do ecossistema
+3. Boletim de Anderson Santos, Majoranas: resumo de notícias sem fonte primária
+4. Boletim de Anderson Santos, comunicação quântica: mesmo caso, resumo sem fonte
+5. Actor-Critic clássico contra quântico: exemplo didático sem repositório nem recibo
+6. Mapa do ecossistema de IA da Lucíola Coelho: índice de ferramentas, não conteúdo técnico
 
-Oferece: resumo sobre comunicação quântica e armazenamento de qubits. Mesmo caso
-do item 5: radar, não evidência.
-
-## 8. Pedro Paulo Ribeiro, Actor-Critic clássico contra quântico
-
-https://www.linkedin.com/posts/pedro-paulo-ribeiro-pcd-1451498_inteligenciaartificial-aprendizadoporreforco-share-7533201734157078528-lDKm/
-
-Oferece: comparação lado a lado de CartPole clássico e ator quântico de 4 qubits
-simulado, com resultado declarado de 200 contra 193 passos. Exemplo didático do
-formato de comparação honesta que o ecossistema defende.
-NÃO VERIFICADO: os resultados são do autor do post, sem repositório ou recibo.
-
-## 9. Lucíola Coelho, mapa do ecossistema de IA
-
-https://www.linkedin.com/posts/luciola-coelho-agencia-de-ia_a-empresa-que-entende-o-ecossistema-de-ia-share-7532581198351667200-ERt6/
-
-Oferece: índice de ferramentas por camada (modelos, frameworks agênticos, RAG,
-MCP, bancos vetoriais, observabilidade). Serve para conferir lacunas de
-arquitetura, não como conteúdo técnico.
-
-## Consequência prática
-
-Dois itens mudam decisão: o 3, como modelo de publicação de skill, e o 2, como
-precedente científico de verificação por física. Os outros sete são leitura e não
-entram no backlog sem decisão da mantenedora.
+Se algum dos descartados voltar a ser necessário, o link está no histórico da
+conversa e a triagem é reversível por commit.
