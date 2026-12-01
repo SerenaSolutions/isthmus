@@ -12,3 +12,4 @@ dentro ou fora do ecossistema é definido em [ESCOPO](../ESCOPO.md).
 | 2026-11-20 | GitDiagram e GitReverse | ferramentas reais e MIT; servem para divulgação, não para auditoria |
 | 2026-11-20 | MCP e A2A | metade MCP feita; metade A2A não existe ainda no Isthmus |
 | 2026-11-20 | Cinco ferramentas dev | só Docker fecha lacuna real; as outras quatro avaliadas e recusadas com motivo |
+- [Lote de nove links lidos em 30/11 e 01/12](2026-12-01_lote-nove-links.md)
