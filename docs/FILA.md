@@ -21,7 +21,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 | zephirum | ponteiro, CI verde, último commit 7dae070 em 20/11 | livre | nenhuma | medido 01/12 |
 | qsr-crypto-gate | CI verde, último commit 59f1cd7 em 21/11 | livre | nenhuma | medido 01/12 |
 | imutq | CI verde, último commit 88506ec em 20/11 | livre | nenhuma | medido 01/12 |
-| zq-gate | `ZQG_MODE=verify-receipts` sem pasta `experiments/` imprime ALL PASS e sai 0; modo desconhecido (`xyz`) tambem sai 0. Verde falso medido 01/12 20:0x | travado | Fabrica de Aplicacoes Derivadas, 01/12 20:05 | medido 01/12: `ZQG_MODE=xyz python3 src/battery_ci.py` -> exit 0 com 'ALL PASS'; recibo real em `poc/` nunca verificado |
+| zq-gate | `ZQG_MODE=verify-receipts` sem recibo e modo desconhecido saiam 0 com ALL PASS; recibo de `poc/` nunca verificado | concluido | Fabrica de Aplicacoes Derivadas, 01/12 20:05 (liberada) | commit 5af316a em 01/12: suite antes 3 falhas de 3, depois 3/3 verde; battery all continua PASS; CI self-test success no sha 5af316a |
 | zq-ir | CI verde, último commit a9e09e1 em 10/11 | livre | nenhuma | medido 01/12 |
 | zqea-guardian | CI verde, último commit 1b3935b em 01/11 | livre | nenhuma | medido 01/12 |
 | zqea-seal | CI verde, último commit 9f8cbab em 01/11 | livre | nenhuma | medido 01/12 |
@@ -34,7 +34,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 
 ## Travas
 
-zq-gate: Fabrica de Aplicacoes Derivadas desde 01/12 20:05, item: verde falso em `verify-receipts` e em modo desconhecido. Expira em 02/12 02:05 (R2). A trava do isthmus foi liberada no commit da fila de 01/12 13:1x, com item concluído.
+Nenhuma ativa nesta medicao. A trava do zq-gate foi liberada em 01/12 20:1x com item concluido (commit 5af316a). A trava do isthmus foi liberada no commit da fila de 01/12 13:1x, com item concluído.
 
 ## Ordem do dia
 
