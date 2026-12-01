@@ -15,7 +15,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 | quanso-os | `pyproject.toml` declara 24 py-modules e 6 não existem: detectar, keep_out, registry, riser, t_cog, transformium | livre | nenhuma | medido 01/12, CI verde |
 | equipe-orquestracao | CI "Exaustivo - 10.000 casos" vermelho em 3 execuções seguidas (28, 29 e 30/11), job matriz 20 aplicações + 8 domínios | livre | nenhuma | medido 01/12 |
 | decision-receipt | sem dívida medida: CI verde, último commit f3b7b68 em 01/11 | livre | nenhuma | medido 01/12 |
-| the-zyql-zephirum-code | sem dívida medida na fila: CI verde, último commit 6862013 em 20/11 | travado | Fabrica da Linguagem ZYQL, 01/12 09:05 | medindo agora; trava registrada antes de qualquer alteracao |
+| the-zyql-zephirum-code | README declarava 305 páginas, PDF medido em 315; portão de CI passava sem executar teste | concluido | Fabrica da Linguagem ZYQL, 01/12 09:05 (liberada) | commit 2814dae em 01/12: README corrigido para 315, `tests/test_sanidade.py` com 6 testes, suíte antes 0 e depois 6/6 verde em clone limpo |
 | zeph-bridges | sem dívida medida: CI verde, último commit 2fdd021 em 20/11 | livre | nenhuma | medido 01/12 |
 | pennylane-zephirum | sem dívida medida: CI verde, último commit b97735b em 20/11 | livre | nenhuma | medido 01/12 |
 | zephirum | ponteiro, CI verde, último commit 7dae070 em 20/11 | livre | nenhuma | medido 01/12 |
@@ -53,3 +53,10 @@ Registrados para não voltarem como tarefa por engano:
 1. method-craft-cloud e gen-forge-nexus: pertencem à Aigro-Solutions, infraestrutura da empresa
 2. AigroQuantumFintech: package.json sem pasta src, fora até decisão da mantenedora
 3. AgroSolutions: cooperativa de terceiro, sem leitura, workflow, PR ou issue nossa
+
+## Observações da fábrica (não verificado)
+
+1. `the-zyql-zephirum-code`: o link do Zenodo `https://zenodo.org/records/23676737`
+   respondeu HTTP 500 em 01/12 09:1x. Não foi alterado no repositório porque o
+   destino é externo e o erro pode ser transitório. Fica registrado como não
+   verificado até nova medição.
