@@ -11,7 +11,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 | Repositório | Prioridade medida | Estado | Trava | Evidência |
 | --- | --- | --- | --- | --- |
 | zephirum-lang | pyproject em 2.5.10, PyPI (pacote `zephirum`) em 2.5.9: publicação pendente de aval | bloqueado | mantenedora | medido 01/12, CI verde, último commit d862cd4 em 01/12 02:21 |
-| isthmus | (c) resolvido no commit 18a6dd0, medido agora: `Dockerfile.quanso` usa `--mount=type=secret`, zero `ARG` com credencial. Remanescente real: (d) `README.md` linha 109 afirma "token entra como build-arg", contradizendo o comando da linha 105 e o Dockerfile. Mesma afirmação errada em `docs/ENGENHARIA_EQUIPE.md` linha 34 | travado | Fabrica do Isthmus, 01/12 13:05 | medido 01/12 13:05: suite 114 testes OK (3 skipped), CI main success 12:07 |
+| isthmus | sem dívida medida nesta rodada: (c) já estava resolvido no commit 18a6dd0 e (d) corrigido agora. README:96 dizia nove testes de protocolo, medido dezesseis; README:109 e ENGENHARIA_EQUIPE:34 diziam build-arg, medido `--mount=type=secret`. Guarda: `tests/test_docs_consistencia.py` | concluido | Fabrica do Isthmus, 01/12 13:05 (liberada) | commit f13c475 em 01/12: suíte antes 114 OK (3 skipped), depois 118 OK (3 skipped) em clone limpo; CI main success 12:07 antes da mudança |
 | quanso-os | `pyproject.toml` declara 24 py-modules e 6 não existem: detectar, keep_out, registry, riser, t_cog, transformium | livre | nenhuma | medido 01/12, CI verde |
 | equipe-orquestracao | CI "Exaustivo - 10.000 casos" vermelho em 3 execuções seguidas (28, 29 e 30/11), job matriz 20 aplicações + 8 domínios | livre | nenhuma | medido 01/12 |
 | decision-receipt | sem dívida medida: CI verde, último commit f3b7b68 em 01/11 | livre | nenhuma | medido 01/12 |
@@ -34,7 +34,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 
 ## Travas
 
-| isthmus | Fabrica do Isthmus | 01/12 13:05 | commit da trava na fila; expira 01/12 19:05 sem commit (R2) |
+Nenhuma ativa nesta medição. A trava do isthmus foi liberada no commit da fila de 01/12 13:1x, com item concluído.
 
 ## Ordem do dia
 
