@@ -15,7 +15,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 | quanso-os | `pyproject.toml` declara 24 py-modules e 6 não existem: detectar, keep_out, registry, riser, t_cog, transformium | livre | nenhuma | medido 01/12, CI verde |
 | equipe-orquestracao | CI "Exaustivo - 10.000 casos" vermelho em 3 execuções seguidas (28, 29 e 30/11), job matriz 20 aplicações + 8 domínios | livre | nenhuma | medido 01/12 |
 | decision-receipt | sem dívida medida: CI verde, último commit f3b7b68 em 01/11 | livre | nenhuma | medido 01/12 |
-| the-zyql-zephirum-code | sem dívida medida: CI verde, último commit 6862013 em 20/11 | livre | nenhuma | medido 01/12 |
+| the-zyql-zephirum-code | sem dívida medida na fila: CI verde, último commit 6862013 em 20/11 | travado | Fabrica da Linguagem ZYQL, 01/12 09:05 | medindo agora; trava registrada antes de qualquer alteracao |
 | zeph-bridges | sem dívida medida: CI verde, último commit 2fdd021 em 20/11 | livre | nenhuma | medido 01/12 |
 | pennylane-zephirum | sem dívida medida: CI verde, último commit b97735b em 20/11 | livre | nenhuma | medido 01/12 |
 | zephirum | ponteiro, CI verde, último commit 7dae070 em 20/11 | livre | nenhuma | medido 01/12 |
