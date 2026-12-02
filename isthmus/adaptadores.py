@@ -20,7 +20,7 @@ IBM_BASE = "https://quantum.cloud.ibm.com/api/v1"
 # CRN da instancia de quantum-computing; pode ser sobrescrito por IBM_CRN
 # User-Agent honesto: identifica o cliente e o projeto. Falsificar navegador
 # nao e necessario para a API e esconde de quem e a chamada.
-IBM_UA = "isthmus/0.1.1 (+https://github.com/SerenaSolutions/isthmus)"
+IBM_UA = "isthmus/1.0.0 (+https://github.com/SerenaSolutions/isthmus)"
 
 
 def _http(metodo, url, cabecalhos, corpo=None, timeout=90):

@@ -6,7 +6,7 @@ ZEPHIRUM/ZYQL. Abreviações: **ISTH** e **STH**.
 Quatorze algoritmos em três camadas, recibo com duas etapas de verificação, zero
 dependência externa.
 
-Versão 0.1.1 · 42 testes · Apache-2.0
+Versão 1.0.0 · 131 testes · Apache-2.0
 
 ## Instalar
 
