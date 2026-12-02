@@ -5,57 +5,63 @@ summary: Quadro vivo de itens por repositório, com prioridade medida, estado, d
 
 # Fila
 
-Medição de 01/12/2026, 07:05, pela API do GitHub. Nenhum número estimado.
+Medição de 02/12/2026, 07:0x, pela API do GitHub. Nenhum número estimado.
 Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
+
+## Mudanças desta rodada
+
+1. `zephirum-lang` saiu de bloqueado: a versão 2.5.10 está no PyPI, dois arquivos
+   publicados em 01/12 23:31. A trava da mantenedora cumpriu o que pedia e expira
+2. `quanso-os` saiu de livre: os módulos declarados e ausentes foram corrigidos no
+   commit 12b6a4c. Medido agora: 32 declarados, 0 ausentes
+3. `equipe-orquestracao` subiu para primeiro: CI vermelho em 4 execuções seguidas
+4. Nenhuma trava ativa, portanto nenhuma expiração por R2 nesta rodada
 
 | Repositório | Prioridade medida | Estado | Trava | Evidência |
 | --- | --- | --- | --- | --- |
-| zephirum-lang | pyproject em 2.5.10, PyPI (pacote `zephirum`) em 2.5.9: publicação pendente de aval | bloqueado | mantenedora | medido 01/12, CI verde, último commit d862cd4 em 01/12 02:21 |
-| isthmus | sem dívida medida nesta rodada: (c) já estava resolvido no commit 18a6dd0 e (d) corrigido agora. README:96 dizia nove testes de protocolo, medido dezesseis; README:109 e ENGENHARIA_EQUIPE:34 diziam build-arg, medido `--mount=type=secret`. Guarda: `tests/test_docs_consistencia.py` | concluido | Fabrica do Isthmus, 01/12 13:05 (liberada) | commit f13c475 em 01/12: suíte antes 114 OK (3 skipped), depois 118 OK (3 skipped) em clone limpo; CI main success 12:07 antes da mudança |
-| quanso-os | `pyproject.toml` declara 24 py-modules e 6 não existem: detectar, keep_out, registry, riser, t_cog, transformium | livre | nenhuma | medido 01/12, CI verde |
-| equipe-orquestracao | CI "Exaustivo - 10.000 casos" vermelho em 3 execuções seguidas (28, 29 e 30/11), job matriz 20 aplicações + 8 domínios | livre | nenhuma | medido 01/12 |
-| decision-receipt | sem dívida medida: CI verde, último commit f3b7b68 em 01/11 | livre | nenhuma | medido 01/12 |
-| the-zyql-zephirum-code | README declarava 305 páginas, PDF medido em 315; portão de CI passava sem executar teste | concluido | Fabrica da Linguagem ZYQL, 01/12 09:05 (liberada) | commit 2814dae em 01/12: README corrigido para 315, `tests/test_sanidade.py` com 6 testes, suíte antes 0 e depois 6/6 verde em clone limpo |
-| zeph-bridges | sem dívida medida: CI verde, último commit 2fdd021 em 20/11 | livre | nenhuma | medido 01/12 |
-| pennylane-zephirum | sem dívida medida: CI verde, último commit b97735b em 20/11 | livre | nenhuma | medido 01/12 |
-| zephirum | ponteiro, CI verde, último commit 7dae070 em 20/11 | livre | nenhuma | medido 01/12 |
-| qsr-crypto-gate | CI verde, último commit 59f1cd7 em 21/11 | livre | nenhuma | medido 01/12 |
-| imutq | CI verde, último commit 88506ec em 20/11 | livre | nenhuma | medido 01/12 |
-| zq-gate | `ZQG_MODE=verify-receipts` sem recibo e modo desconhecido saiam 0 com ALL PASS; recibo de `poc/` nunca verificado | concluido | Fabrica de Aplicacoes Derivadas, 01/12 20:05 (liberada) | commit 5af316a em 01/12: suite antes 3 falhas de 3, depois 3/3 verde; battery all continua PASS; CI self-test success no sha 5af316a |
-| zq-ir | CI verde, último commit a9e09e1 em 10/11 | livre | nenhuma | medido 01/12 |
-| zqea-guardian | CI verde, último commit 1b3935b em 01/11 | livre | nenhuma | medido 01/12 |
-| zqea-seal | CI verde, último commit 9f8cbab em 01/11 | livre | nenhuma | medido 01/12 |
-| zqea-verify | CI verde, último commit fedc85d em 01/11 | livre | nenhuma | medido 01/12 |
-| zy-ai-rag | CI verde, último commit 180f742 em 10/11 | livre | nenhuma | medido 01/12 |
-| z-anyon-lab | CI verde, último commit 67d4f08 em 01/11 | livre | nenhuma | medido 01/12 |
-| quantum-poc | CI verde, último commit 70350aa em 20/11 | livre | nenhuma | medido 01/12 |
-| zyql-quantum-vulnerability | CI verde, último commit 7770941 em 10/11 | livre | nenhuma | medido 01/12 |
-| ravi-quantuno | CI verde, último commit 23e2969 em 01/11 | livre | nenhuma | medido 01/12 |
+| equipe-orquestracao | CI "Exaustivo - 10.000 casos" vermelho em 4 execuções seguidas (28/11, 29/11, 30/11 e 02/12 01:00), todas no sha d58ec26 | livre | nenhuma | medido 02/12 pela API; job matriz 20 aplicações + 8 domínios |
+| zephirum-lang | sem dívida medida: pyproject 2.5.10 igual ao PyPI 2.5.10, publicado 01/12 23:31 | concluido | mantenedora, liberada por publicação | medido 02/12 na API do PyPI; CI success 02/12 06:29, commit 85ffa53 |
+| quanso-os | sem dívida medida: 32 py-modules declarados, 0 ausentes, corrigido em 12b6a4c | concluido | Fabrica do QuanSo, liberada | medido 02/12 na API; CI success 01/12 20:06 |
+| isthmus | sem dívida medida: suíte 118 OK (3 skipped) em clone limpo | concluido | Fabrica do Isthmus, liberada | medido 02/12 localmente; commit e83ed81, CI success 01/12 23:07 |
+| the-zyql-zephirum-code | link Zenodo do README responde 403 a acesso automatizado; 403 é bloqueio de bot, não prova de link morto | nao_verificado | nenhuma | medido 02/12: 403 em 30s; antes 500 em 01/12 |
+| decision-receipt | sem dívida medida | livre | nenhuma | CI success 01/11 01:51, commit f3b7b68 |
+| zeph-bridges | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit 2fdd021 |
+| pennylane-zephirum | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit b97735b |
+| zephirum | ponteiro para o repositório canônico | livre | nenhuma | CI success 20/11 13:28, commit 7dae070 |
+| qsr-crypto-gate | sem dívida medida | livre | nenhuma | CI success 21/11 09:08, commit 59f1cd7 |
+| imutq | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit 88506ec |
+| zq-gate | sem dívida medida: verde falso corrigido em 5af316a | concluido | Fabrica de Aplicacoes Derivadas, liberada | CI success 01/12 23:06 |
+| zq-ir | sem dívida medida | livre | nenhuma | CI success 10/11 14:45, commit a9e09e1 |
+| zqea-guardian | sem dívida medida | livre | nenhuma | CI success 01/11 01:54, commit 1b3935b |
+| zqea-seal | sem dívida medida | livre | nenhuma | CI success 01/11 01:51, commit 9f8cbab |
+| zqea-verify | sem dívida medida | livre | nenhuma | CI success 01/11 01:54, commit fedc85d |
+| zy-ai-rag | sem dívida medida | livre | nenhuma | CI success 10/11 13:55, commit 180f742 |
+| z-anyon-lab | sem dívida medida | livre | nenhuma | CI success 01/11 01:54, commit 67d4f08 |
+| quantum-poc | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit 70350aa |
+| zyql-quantum-vulnerability | sem dívida medida | livre | nenhuma | CI success 10/11 14:46, commit 7770941 |
+| ravi-quantuno | sem dívida medida | livre | nenhuma | CI success 01/11 01:51, commit 23e2969 |
 
 ## Travas
 
-Nenhuma ativa nesta medicao. A trava do zq-gate foi liberada em 01/12 20:1x com item concluido (commit 5af316a). A trava do isthmus foi liberada no commit da fila de 01/12 13:1x, com item concluído.
+Nenhuma ativa. Nenhuma expirada por R2 nesta rodada, porque não havia trava
+registrada com mais de 6 horas. A trava do `zephirum-lang` foi encerrada pelo
+próprio resultado: a publicação aconteceu.
 
 ## Ordem do dia
 
-1. *Próximo da fila*: `isthmus`, credencial no `Dockerfile.quanso`. Segurança antes de
-   funcionalidade, e a frente da linguagem não oferece item livre agora
-2. Em seguida: `quanso-os`, seis módulos declarados e ausentes quebram instalação limpa
-3. Depois: `equipe-orquestracao`, exaustivo vermelho há três dias
-4. *Bloqueado esperando a mantenedora*: `zephirum-lang`, publicar 2.5.10 no PyPI. Nenhuma
-   fábrica pode resolver isso sozinha, por R6
+1. *Próximo da fila*: `equipe-orquestracao`, único item com dívida medida e único
+   CI vermelho do escopo, há quatro execuções seguidas
+2. Depois: `the-zyql-zephirum-code`, fechar a dúvida do link Zenodo, que hoje
+   responde 403 e não permite decidir entre link morto e bloqueio de bot
+3. Depois: nenhum item livre com dívida. Os demais 17 estão sem dívida medida
+4. *Bloqueado esperando a mantenedora*: nenhum. O único bloqueio da rodada
+   anterior, a publicação do 2.5.10, foi resolvido
 
 ## Fora do escopo do ecossistema
 
-Registrados para não voltarem como tarefa por engano:
-
-1. method-craft-cloud e gen-forge-nexus: pertencem à Aigro-Solutions, infraestrutura da empresa
+1. method-craft-cloud e gen-forge-nexus: Aigro-Solutions, infraestrutura da empresa
 2. AigroQuantumFintech: package.json sem pasta src, fora até decisão da mantenedora
 3. AgroSolutions: cooperativa de terceiro, sem leitura, workflow, PR ou issue nossa
-
-## Observações da fábrica (não verificado)
-
-1. `the-zyql-zephirum-code`: o link do Zenodo `https://zenodo.org/records/23676737`
-   respondeu HTTP 500 em 01/12 09:1x. Não foi alterado no repositório porque o
-   destino é externo e o erro pode ser transitório. Fica registrado como não
-   verificado até nova medição.
+4. quantasaip: chave do Gemini removida do código em 01/12 (commit 525452c), mas
+   *revogação no provedor não confirmada*. Fora do escopo da fila; registrado porque
+   credencial vazada não deixa de valer por estar fora do quadro
