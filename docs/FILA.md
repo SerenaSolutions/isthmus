@@ -30,7 +30,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 | pennylane-zephirum | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit b97735b |
 | zephirum | ponteiro para o repositório canônico | livre | nenhuma | CI success 20/11 13:28, commit 7dae070 |
 | qsr-crypto-gate | sem dívida medida | livre | nenhuma | CI success 21/11 09:08, commit 59f1cd7 |
-| imutq | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit 88506ec |
+| imutq | CI verde falso medido em 02/12 20:0x: sem pyproject, setup.py, requirements ou package.json, o job "Sanidade" detecta tipo=nenhum e passa sem executar teste algum; a suite local nao coleta por falta de dilithium_py declarado | travado | Fabrica de Aplicacoes Derivadas, 02/12 20:0x | medido localmente: 2 erros de coleta antes, 38 passed + 11 skipped depois de instalar a dependencia a mao |
 | zq-gate | sem dívida medida: verde falso corrigido em 5af316a | concluido | Fabrica de Aplicacoes Derivadas, liberada | CI success 01/12 23:06 |
 | zq-ir | sem dívida medida | livre | nenhuma | CI success 10/11 14:45, commit a9e09e1 |
 | zqea-guardian | sem dívida medida | livre | nenhuma | CI success 01/11 01:54, commit 1b3935b |
