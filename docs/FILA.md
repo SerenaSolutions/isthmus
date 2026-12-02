@@ -30,7 +30,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 | pennylane-zephirum | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit b97735b |
 | zephirum | ponteiro para o repositório canônico | livre | nenhuma | CI success 20/11 13:28, commit 7dae070 |
 | qsr-crypto-gate | sem dívida medida | livre | nenhuma | CI success 21/11 09:08, commit 59f1cd7 |
-| imutq | CI verde falso medido em 02/12 20:0x: sem pyproject, setup.py, requirements ou package.json, o job "Sanidade" detecta tipo=nenhum e passa sem executar teste algum; a suite local nao coleta por falta de dilithium_py declarado | travado | Fabrica de Aplicacoes Derivadas, 02/12 20:0x | medido localmente: 2 erros de coleta antes, 38 passed + 11 skipped depois de instalar a dependencia a mao |
+| imutq | resolvido em 02/12 20:1x: manifesto criado e portao corrigido. O job detectava tipo=nenhum e passava sem testar; agora instala o pacote e roda pytest, sem saida silenciosa | concluido | Fabrica de Aplicacoes Derivadas, liberada em 02/12 20:1x | commit 9f875af; suite 2 erros de coleta (0 executados) -> 38 passed + 11 skipped, conferido em clone limpo do remoto; 11 skips declarados: binario Rust nao construido e Intel SDK ausente |
 | zq-gate | sem dívida medida: verde falso corrigido em 5af316a | concluido | Fabrica de Aplicacoes Derivadas, liberada | CI success 01/12 23:06 |
 | zq-ir | sem dívida medida | livre | nenhuma | CI success 10/11 14:45, commit a9e09e1 |
 | zqea-guardian | sem dívida medida | livre | nenhuma | CI success 01/11 01:54, commit 1b3935b |
@@ -55,6 +55,7 @@ próprio resultado: a publicação aconteceu.
 2. Fechado nesta rodada: `the-zyql-zephirum-code`, link Zenodo vivo, verificado em
    DataCite, doi.org e página do registro. Commit 7e3a5ec
 3. Depois: nenhum item livre com dívida. Os demais 17 estão sem dívida medida
+4. Medicao da Fabrica de Aplicacoes Derivadas em 02/12 20:1x, escopo de 11 repositorios: suites executadas em qsr-crypto-gate (6 passed), zyql-quantum-vulnerability (15), zq-ir (13 + 6 skipped), zqea-verify (4), z-anyon-lab (1); workflows lidos em zqea-guardian, zqea-seal, zy-ai-rag e ravi-quantuno, todos com teste efetivo. Nenhum outro defeito medido no escopo
 4. *Bloqueado esperando a mantenedora*: nenhum. O único bloqueio da rodada
    anterior, a publicação do 2.5.10, foi resolvido
 
