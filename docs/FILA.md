@@ -23,7 +23,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 | equipe-orquestracao | CI "Exaustivo - 10.000 casos" vermelho em 4 execuções seguidas (28/11, 29/11, 30/11 e 02/12 01:00), todas no sha d58ec26 | livre | nenhuma | medido 02/12 pela API; job matriz 20 aplicações + 8 domínios |
 | zephirum-lang | sem dívida medida: pyproject 2.5.10 igual ao PyPI 2.5.10, publicado 01/12 23:31 | concluido | mantenedora, liberada por publicação | medido 02/12 na API do PyPI; CI success 02/12 06:29, commit 85ffa53 |
 | quanso-os | sem dívida medida: 32 py-modules declarados, 0 ausentes, corrigido em 12b6a4c | concluido | Fabrica do QuanSo, liberada | medido 02/12 na API; CI success 01/12 20:06 |
-| isthmus | sem dívida medida: suíte 118 OK (3 skipped) em clone limpo | concluido | Fabrica do Isthmus, liberada | medido 02/12 localmente; commit e83ed81, CI success 01/12 23:07 |
+| isthmus | sem dívida de credencial: `Dockerfile.quanso` corrigido em 18a6dd0 (secret do BuildKit, .git apagado). Item medido agora: exceção crua na fronteira | travado | Fábrica do Isthmus, desde 02/12 13:05 | medido 02/12: Dockerfile lido nas linhas 17-25, sem ARG na URL; suíte 114 OK local |
 | the-zyql-zephirum-code | resolvido: link vivo, 403 era bloqueio de bot. DataCite 200 (tipo Book, 2026), doi.org 302 para o registro, página 200 a agente de navegador, API do Zenodo 403 | concluido | Fabrica da Linguagem, liberada em 02/12 09:2x | commit 7e3a5ec; suíte 6+13 antes, 9+13 depois; guarda DOIUnico verificada por mutação |
 | decision-receipt | sem dívida medida | livre | nenhuma | CI success 01/11 01:51, commit f3b7b68 |
 | zeph-bridges | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit 2fdd021 |
