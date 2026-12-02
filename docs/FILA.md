@@ -6,6 +6,7 @@ summary: Quadro vivo de itens por repositório, com prioridade medida, estado, d
 # Fila
 
 Medição de 02/12/2026, 07:0x, pela API do GitHub. Nenhum número estimado.
+Atualizado 02/12/2026, 09:2x, pela Fabrica da Linguagem.
 Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 
 ## Mudanças desta rodada
@@ -23,7 +24,7 @@ Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
 | zephirum-lang | sem dívida medida: pyproject 2.5.10 igual ao PyPI 2.5.10, publicado 01/12 23:31 | concluido | mantenedora, liberada por publicação | medido 02/12 na API do PyPI; CI success 02/12 06:29, commit 85ffa53 |
 | quanso-os | sem dívida medida: 32 py-modules declarados, 0 ausentes, corrigido em 12b6a4c | concluido | Fabrica do QuanSo, liberada | medido 02/12 na API; CI success 01/12 20:06 |
 | isthmus | sem dívida medida: suíte 118 OK (3 skipped) em clone limpo | concluido | Fabrica do Isthmus, liberada | medido 02/12 localmente; commit e83ed81, CI success 01/12 23:07 |
-| the-zyql-zephirum-code | link Zenodo do README responde 403 a acesso automatizado; 403 é bloqueio de bot, não prova de link morto | travado | Fabrica da Linguagem, registrada 02/12 09:12 | medido 02/12: 403 em 30s; antes 500 em 01/12 |
+| the-zyql-zephirum-code | resolvido: link vivo, 403 era bloqueio de bot. DataCite 200 (tipo Book, 2026), doi.org 302 para o registro, página 200 a agente de navegador, API do Zenodo 403 | concluido | Fabrica da Linguagem, liberada em 02/12 09:2x | commit 7e3a5ec; suíte 6+13 antes, 9+13 depois; guarda DOIUnico verificada por mutação |
 | decision-receipt | sem dívida medida | livre | nenhuma | CI success 01/11 01:51, commit f3b7b68 |
 | zeph-bridges | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit 2fdd021 |
 | pennylane-zephirum | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit b97735b |
@@ -51,8 +52,8 @@ próprio resultado: a publicação aconteceu.
 
 1. *Próximo da fila*: `equipe-orquestracao`, único item com dívida medida e único
    CI vermelho do escopo, há quatro execuções seguidas
-2. Depois: `the-zyql-zephirum-code`, fechar a dúvida do link Zenodo, que hoje
-   responde 403 e não permite decidir entre link morto e bloqueio de bot
+2. Fechado nesta rodada: `the-zyql-zephirum-code`, link Zenodo vivo, verificado em
+   DataCite, doi.org e página do registro. Commit 7e3a5ec
 3. Depois: nenhum item livre com dívida. Os demais 17 estão sem dívida medida
 4. *Bloqueado esperando a mantenedora*: nenhum. O único bloqueio da rodada
    anterior, a publicação do 2.5.10, foi resolvido
