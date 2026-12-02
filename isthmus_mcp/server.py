@@ -81,16 +81,37 @@ def _texto(obj, erro=False):
             "isError": erro}
 
 
+def _num(a, chave, padrao=None, minimo=None, maximo=None):
+    """Le numero do pedido e recusa com codigo do catalogo, nunca com KeyError."""
+    if chave not in a:
+        if padrao is None:
+            raise Refusal("ISTH-COARSE-CAMPO", f"campo obrigatorio ausente: {chave}")
+        return padrao
+    valor = a[chave]
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+        raise Refusal("ISTH-SHUTTER", f"{chave} deve ser numero, veio {type(valor).__name__}")
+    valor = float(valor)
+    if minimo is not None and valor < minimo:
+        raise Refusal("ISTH-SHUTTER", f"{chave}={valor} abaixo do minimo {minimo}")
+    if maximo is not None and valor > maximo:
+        raise Refusal("ISTH-SHUTTER", f"{chave}={valor} acima do maximo {maximo}")
+    return valor
+
+
 def _decide(a):
-    p0 = float(a["p0"])
-    banda = float(a.get("error_bound", 0.05))
+    p0 = _num(a, "p0", minimo=0.0, maximo=1.0)
+    banda = _num(a, "error_bound", padrao=0.05, minimo=1e-9, maximo=0.5)
     verdict = 1 if abs(p0 - 0.5) > banda else 0
-    rec = I.build(p0=p0, n=int(a.get("n", 4)), shots=int(a.get("shots", 512)),
-                  seed=int(a.get("seed", 1)), mode="sim", error_bound=banda, verdict=verdict)
+    rec = I.build(p0=p0, n=int(_num(a, "n", padrao=4, minimo=1)),
+                  shots=int(_num(a, "shots", padrao=512, minimo=1)),
+                  seed=int(_num(a, "seed", padrao=1)),
+                  mode="sim", error_bound=banda, verdict=verdict)
     return {"verdict": verdict, "receipt": rec, "stage": I.verify(rec)}
 
 
 def _seal(a):
+    if not isinstance(a.get("payload"), dict):
+        raise Refusal("ISTH-COARSE-CAMPO", "payload deve ser objeto com o recibo ja decidido")
     payload = dict(a["payload"])
     if "verdict" not in payload:
         raise Refusal("ISTH-STH-NOT-ALLOWED", "payload sem verdict: o servidor nao decide por voce")
@@ -98,11 +119,15 @@ def _seal(a):
 
 
 def _verify(a):
+    if not isinstance(a.get("receipt"), dict):
+        raise Refusal("ISTH-COARSE-CAMPO", "receipt deve ser objeto")
     return I.verify(a["receipt"])
 
 
 def _chain(a):
-    return I.verify_chain(a["receipts"])
+    if not isinstance(a.get("receipts"), (list, tuple)):
+        raise Refusal("ISTH-COARSE-CAMPO", "receipts deve ser lista de recibos")
+    return I.verify_chain(list(a["receipts"]))
 
 
 def _nomenclatura(_a):

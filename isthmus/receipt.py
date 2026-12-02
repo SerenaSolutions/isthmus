@@ -68,7 +68,13 @@ def verify(rec):
 
 def verify_chain(recs):
     """Snowball cai no verify; shower so aparece aqui."""
+    if not isinstance(recs, (list, tuple)):
+        raise Refusal("ISTH-COARSE-SCHEMA",
+                      f"cadeia deve ser lista, veio {type(recs).__name__}")
     for r in recs:
+        if not isinstance(r, dict):
+            raise Refusal("ISTH-COARSE-SCHEMA",
+                          f"elo deve ser objeto, veio {type(r).__name__}")
         verify(r)
     for i in range(1, len(recs)):
         if recs[i]["payload"].get("prev_seal") != recs[i - 1]["seal"]:

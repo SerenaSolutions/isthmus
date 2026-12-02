@@ -23,6 +23,7 @@ CODES = {
     "ISTH-SAMPLER-FAIL": "backend falhou durante a amostragem",
     "ISTH-SAMPLER-FORMATO": "contagens fora do formato esperado",
     "ISTH-STH-NOT-ALLOWED": "STH nao decide: derivada so sela, verifica e encadeia",
+    "ISTH-MCP-FALHA": "fronteira MCP capturou falha nao classificada",
 }
 
 

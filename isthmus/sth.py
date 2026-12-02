@@ -15,6 +15,9 @@ DERIVED_FROM = "ISTH"
 
 def seal(payload, profile="canon-v1"):
     """Sela um payload ja decidido. Nao avalia merito, nao escolhe veredito."""
+    if not isinstance(payload, dict):
+        raise Refusal("ISTH-COARSE-SCHEMA",
+                      f"payload deve ser objeto, veio {type(payload).__name__}")
     if "verdict" not in payload:
         raise Refusal("ISTH-STH-NOT-ALLOWED", "payload sem verdict: STH nao decide")
     return _receipt.build(**payload)

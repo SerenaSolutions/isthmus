@@ -123,9 +123,24 @@ def decidir_dos_counts(counts, p0, p1, alpha=0.05, beta=0.05, max_shots=4096,
     parada. Entao devolvemos a faixa honesta: parada otimista (sucessos primeiro)
     e pessimista (falhas primeiro). O veredito nao depende da ordem, so a parada.
     """
+    if not isinstance(counts, dict):
+        raise Refusal("ISTH-SHUTTER", f"contagens devem ser objeto, veio {type(counts).__name__}")
+    for nome, valor in (("p0", p0), ("p1", p1)):
+        if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+            raise Refusal("ISTH-SHUTTER", f"{nome} deve ser numero, veio {type(valor).__name__}")
+        if not 0.0 < float(valor) < 1.0:
+            raise Refusal("ISTH-SHUTTER", f"{nome}={valor} fora do intervalo (0,1)")
+    if float(p0) >= float(p1):
+        raise Refusal("ISTH-SHUTTER", f"p0={p0} deve ser menor que p1={p1}")
+    for chave, valor in counts.items():
+        if isinstance(valor, bool) or not isinstance(valor, int):
+            raise Refusal("ISTH-SHUTTER",
+                          f"contagem de {chave!r} deve ser inteiro, veio {type(valor).__name__}")
+        if valor < 0:
+            raise Refusal("ISTH-SHUTTER", f"contagem de {chave!r} negativa: {valor}")
     total = sum(counts.values())
     if total == 0:
-        raise ValueError("contagens vazias")
+        raise Refusal("ISTH-RAMP-SHORT", "contagens vazias: serie insuficiente")
     if total > max_shots:
         raise Refusal("ISTH-BUDGET", f"{total} tiros acima do orcamento de {max_shots}")
     sucessos = counts.get(target_key, 0)
