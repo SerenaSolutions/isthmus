@@ -44,7 +44,7 @@ Universo medido: 25 repositórios do escopo, 24 com CI verde e 1 vermelho.
 | imutq | sem dívida medida: CI success em 4435b20 (03/12 00:00), merge do PR #4 | concluido | Fabrica de Aplicacoes Derivadas, liberada | suíte 38 passed + 11 skipped em clone limpo; 11 skips declarados: binário Rust e Intel SDK ausentes |
 | zq-gate | sem dívida medida: CI success em 5af316a | concluido | Fabrica de Aplicacoes Derivadas, liberada | auditoria de 02/12: mutação derruba 3 testes |
 | decision-receipt | sem dívida medida | livre | nenhuma | CI success 01/11 01:51, commit f3b7b68 |
-| zeph-bridges | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit 2fdd021 |
+| zeph-bridges | sem dívida medida | em execucao | Fabrica da Linguagem, 03/12 09:0x | trava registrada nesta rodada | CI success 20/11 13:28, commit 2fdd021 |
 | pennylane-zephirum | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit b97735b |
 | zephirum | ponteiro para o repositório canônico | livre | nenhuma | CI success 20/11 13:28, commit 7dae070 |
 | qsr-crypto-gate | sem dívida medida | livre | nenhuma | CI success 21/11 09:08, commit 59f1cd7 |
