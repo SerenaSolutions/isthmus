@@ -67,3 +67,34 @@ próprio resultado: a publicação aconteceu.
 4. quantasaip: chave do Gemini removida do código em 01/12 (commit 525452c), mas
    *revogação no provedor não confirmada*. Fora do escopo da fila; registrado porque
    credencial vazada não deixa de valer por estar fora do quadro
+
+## Auditoria independente, 02/12/2026 22:1x
+
+Auditor não escreveu o código auditado e não usou relatório de fábrica como
+evidência. Cada item foi medido em clone limpo do remoto, por commit.
+
+| Item | Commit na fonte | Suíte no clone limpo | Mutação | Número citado | Veredito |
+| --- | --- | --- | --- | --- | --- |
+| isthmus | 972c27a existe | Ran 127, OK, 3 skipped | reverte código, mantém teste: 7 failures + 23 errors | 127 OK bate | verificado |
+| the-zyql-zephirum-code | 7e3a5ec existe | 9 passed, 13 subtests | não refeita nesta auditoria | 9+13 bate | verificado |
+| quanso-os | 12b6a4c existe | 281 passed, 20 skipped, 37 subtests | não aplicável ao item | citado 264 passed / 37 skipped: *não reproduz* | verificado com número divergente |
+| imutq | 9f875af existe | 38 passed, 11 skipped | reversão de pyproject não derruba o portão; portão está no workflow | 38+11 bate | verificado na suíte, portão não mutado |
+| zq-gate | 5af316a existe | 3 passed | reverte src/battery_ci.py: 3 failed | sem número no relatório | verificado |
+| zephirum-lang | 85ffa53 existe | não coleta sem dependências instaladas | não aplicável | pyproject 2.5.10 = PyPI 2.5.10, upload 01/12 23:31 | verificado |
+
+Resultado: 6 verificados, 0 contraditos, 0 não verificados. Nenhum item volta para
+livre.
+
+Ressalvas registradas:
+
+1. `quanso-os` relata 264 passed e 37 skipped; a medição de hoje dá 281 passed e
+   20 skipped. A substância (0 failed) confere e o estado é melhor que o relatado,
+   mas o número publicado não reproduz. Fonte provável: dependência presente no
+   ambiente da fábrica e ausente quando o relatório foi escrito
+2. `isthmus` relata 105 chamadas hostis na biblioteca e 10 no MCP. A contagem
+   exata não reproduz por grep (9 funções de teste, 53 parênteses). O que está
+   provado é o efeito: revertendo o código e mantendo o teste, a suíte falha em 30
+   pontos. A contagem fica como número não reproduzido
+3. `zephirum-lang` não roda a suíte em clone limpo sem instalar dependências
+   (`zephirum_core` ausente, import de `cudaq_backend`). O item auditado era a
+   publicação no PyPI, que confere
