@@ -47,7 +47,7 @@ Universo medido: 25 repositórios do escopo, 24 com CI verde e 1 vermelho.
 | zeph-bridges | *falso verde medido*: CI era success porque o workflow declarava tipo=nenhum (sem pyproject nem setup.py), então a suíte nunca rodava. Corrigido em 4fe667c | concluido | Fabrica da Linguagem, liberada | suíte 5 passed + 1 skipped em clone limpo, antes 1 failed + 5 passed; o skip é o cirq ausente, declarado por importorskip | CI success 20/11 13:28, commit 2fdd021 |
 | pennylane-zephirum | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit b97735b |
 | zephirum | ponteiro para o repositório canônico | livre | nenhuma | CI success 20/11 13:28, commit 7dae070 |
-| qsr-crypto-gate | sem dívida medida | livre | nenhuma | CI success 21/11 09:08, commit 59f1cd7 |
+| qsr-crypto-gate | em medicao pela Fabrica de Aplicacoes Derivadas desde 03/12 20:0x | travado | Fabrica de Aplicacoes Derivadas | trava registrada antes do trabalho, conforme R1 |
 | zq-ir | sem dívida medida | livre | nenhuma | CI success 10/11 14:45, commit a9e09e1 |
 | zqea-guardian | sem dívida medida | livre | nenhuma | CI success 01/11 01:54, commit 1b3935b |
 | zqea-seal | sem dívida medida: as duas falhas do histórico são de 23 e 24/10, anteriores ao estado atual | livre | nenhuma | CI success 01/11 01:51, commit 9f8cbab |
@@ -64,7 +64,7 @@ Universo medido: 25 repositórios do escopo, 24 com CI verde e 1 vermelho.
 
 ## Travas
 
-Nenhuma ativa. Nenhuma expirada por R2, porque não havia trava registrada.
+1. `qsr-crypto-gate`: Fabrica de Aplicacoes Derivadas, aberta 03/12 20:0x, expira em 04/12 02:0x por R2 Nenhuma expirada por R2, porque não havia trava registrada.
 
 ## Ordem do dia
 
