@@ -5,59 +5,77 @@ summary: Quadro vivo de itens por repositório, com prioridade medida, estado, d
 
 # Fila
 
-Medição de 02/12/2026, 07:0x, pela API do GitHub. Nenhum número estimado.
-Atualizado 02/12/2026, 09:2x, pela Fabrica da Linguagem.
-Universo medido: 21 repositórios do escopo, 20 com CI verde e 1 vermelho.
+Medição de 03/12/2026, 07:0x, pela API do GitHub e por suíte executada em clone
+limpo do remoto. Nenhum número estimado.
+Universo medido: 25 repositórios do escopo, 24 com CI verde e 1 vermelho.
 
 ## Mudanças desta rodada
 
-1. `zephirum-lang` saiu de bloqueado: a versão 2.5.10 está no PyPI, dois arquivos
-   publicados em 01/12 23:31. A trava da mantenedora cumpriu o que pedia e expira
-2. `quanso-os` saiu de livre: os módulos declarados e ausentes foram corrigidos no
-   commit 12b6a4c. Medido agora: 32 declarados, 0 ausentes
-3. `equipe-orquestracao` subiu para primeiro: CI vermelho em 4 execuções seguidas
-4. Nenhuma trava ativa, portanto nenhuma expiração por R2 nesta rodada
+1. `equipe-orquestracao` mantém a prioridade 1, agora com *causa medida* e não com
+   sintoma. O job "10.000 casos pela matriz" falha com 488 falhas em 10.000, todas
+   `ModuleNotFoundError: No module named 'zephirum'`, no alvo L2-01. A causa é o
+   `PYTHONPATH: ".:../zl/src"` do workflow, que aponta para um diretório que o
+   runner nunca cria: o `zephirum-lang` não é checado out como `zl`. A suíte do
+   repositório passa (146 passed, 12 skipped), então o defeito é do workflow, não
+   do código
+2. `quanso-os` teve o número publicado corrigido: a fila citava 264 passed e 37
+   skipped; a medição de hoje dá *281 passed, 20 skipped, 37 subtests*. A ressalva
+   do auditor fica resolvida pela medição, e o estado é melhor que o relatado
+3. `isthmus` teve a contagem corrigida: a fila citava 127 OK; a medição de hoje dá
+   *124 passed, 3 skipped, 34 subtests*. O efeito protetor continua provado pela
+   mutação da auditoria, o número é que estava inflado em 3
+4. `imutq` recebeu o PR #4 (merge 4435b20): estados de assinatura, escape de campos
+   e acessibilidade. CI success, suíte 38 passed e 11 skipped, igual ao medido antes
+   do merge
+5. `zephirum-lang` recebeu a246094 (mapa de infraestrutura e pacotes de deploy),
+   CI success. Sem dívida
+6. Entraram no quadro os quatro repositórios do escopo que a tabela não listava:
+   `ediptec-tasks`, `serena-quantum-safe-readiness`, `serenasolutions` e
+   `serenasolutions.github.io`. Os quatro com CI verde e sem dívida medida
+7. Nenhuma trava estava registrada, portanto nenhuma expirou por R2
 
 | Repositório | Prioridade medida | Estado | Trava | Evidência |
 | --- | --- | --- | --- | --- |
-| equipe-orquestracao | CI "Exaustivo - 10.000 casos" vermelho em 4 execuções seguidas (28/11, 29/11, 30/11 e 02/12 01:00), todas no sha d58ec26 | livre | nenhuma | medido 02/12 pela API; job matriz 20 aplicações + 8 domínios |
-| zephirum-lang | sem dívida medida: pyproject 2.5.10 igual ao PyPI 2.5.10, publicado 01/12 23:31 | concluido | mantenedora, liberada por publicação | medido 02/12 na API do PyPI; CI success 02/12 06:29, commit 85ffa53 |
-| quanso-os | sem dívida medida: 32 py-modules declarados, 0 ausentes, corrigido em 12b6a4c | concluido | Fabrica do QuanSo, liberada | medido 02/12 na API; CI success 01/12 20:06 |
-| isthmus | fronteira fechada em 972c27a: 105 chamadas hostis na biblioteca e 10 no MCP, 0 excecao crua. Proximo medido: `_decide` do MCP decide por `abs(p0-0.5) > banda`, heuristica sem SPRT | concluido | Fabrica do Isthmus, liberada em 02/12 13:2x | suite 118 OK -> 127 OK (3 skipped); hostil 5->0 na biblioteca e 7->0 no MCP |
-| the-zyql-zephirum-code | resolvido: link vivo, 403 era bloqueio de bot. DataCite 200 (tipo Book, 2026), doi.org 302 para o registro, página 200 a agente de navegador, API do Zenodo 403 | concluido | Fabrica da Linguagem, liberada em 02/12 09:2x | commit 7e3a5ec; suíte 6+13 antes, 9+13 depois; guarda DOIUnico verificada por mutação |
+| equipe-orquestracao | workflow "Exaustivo - 10.000 casos" vermelho em *5 execuções seguidas* no sha d58ec26 (28/11, 29/11, 30/11, 02/12, 03/12 06:05). Causa: 488/10.000 falhas por `ModuleNotFoundError: zephirum`, PYTHONPATH `../zl/src` inexistente no runner | livre | nenhuma | log do job 144050597319 lido na API em 03/12; suíte local 146 passed + 12 skipped |
+| zephirum-lang | sem dívida medida: CI success em a246094 (02/12 12:45) | concluido | Fabrica da Linguagem, liberada | suíte não coleta em clone limpo: 4 erros de import (`zephirum_core`, `cudaq_backend`). Item auditado era a publicação, que confere |
+| the-zyql-zephirum-code | sem dívida medida: CI success em 7e3a5ec | concluido | Fabrica da Linguagem, liberada | suíte 9 passed + 13 subtests em clone limpo |
+| isthmus | sem dívida medida: CI success em 420f325 (03/12 01:05). Próximo medido continua sendo a heurística `abs(p0-0.5) > banda` no `_decide` do MCP, sem SPRT | concluido | Fabrica do Isthmus, liberada | suíte *124 passed, 3 skipped, 34 subtests* (corrigido de 127) |
+| quanso-os | sem dívida medida: CI success em 12b6a4c | concluido | Fabrica do QuanSo, liberada | suíte *281 passed, 20 skipped, 37 subtests* (corrigido de 264/37) |
+| imutq | sem dívida medida: CI success em 4435b20 (03/12 00:00), merge do PR #4 | concluido | Fabrica de Aplicacoes Derivadas, liberada | suíte 38 passed + 11 skipped em clone limpo; 11 skips declarados: binário Rust e Intel SDK ausentes |
+| zq-gate | sem dívida medida: CI success em 5af316a | concluido | Fabrica de Aplicacoes Derivadas, liberada | auditoria de 02/12: mutação derruba 3 testes |
 | decision-receipt | sem dívida medida | livre | nenhuma | CI success 01/11 01:51, commit f3b7b68 |
 | zeph-bridges | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit 2fdd021 |
 | pennylane-zephirum | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit b97735b |
 | zephirum | ponteiro para o repositório canônico | livre | nenhuma | CI success 20/11 13:28, commit 7dae070 |
 | qsr-crypto-gate | sem dívida medida | livre | nenhuma | CI success 21/11 09:08, commit 59f1cd7 |
-| imutq | resolvido em 02/12 20:1x: manifesto criado e portao corrigido. O job detectava tipo=nenhum e passava sem testar; agora instala o pacote e roda pytest, sem saida silenciosa | concluido | Fabrica de Aplicacoes Derivadas, liberada em 02/12 20:1x | commit 9f875af; suite 2 erros de coleta (0 executados) -> 38 passed + 11 skipped, conferido em clone limpo do remoto; 11 skips declarados: binario Rust nao construido e Intel SDK ausente |
-| zq-gate | sem dívida medida: verde falso corrigido em 5af316a | concluido | Fabrica de Aplicacoes Derivadas, liberada | CI success 01/12 23:06 |
 | zq-ir | sem dívida medida | livre | nenhuma | CI success 10/11 14:45, commit a9e09e1 |
 | zqea-guardian | sem dívida medida | livre | nenhuma | CI success 01/11 01:54, commit 1b3935b |
-| zqea-seal | sem dívida medida | livre | nenhuma | CI success 01/11 01:51, commit 9f8cbab |
-| zqea-verify | sem dívida medida | livre | nenhuma | CI success 01/11 01:54, commit fedc85d |
-| zy-ai-rag | sem dívida medida | livre | nenhuma | CI success 10/11 13:55, commit 180f742 |
+| zqea-seal | sem dívida medida: as duas falhas do histórico são de 23 e 24/10, anteriores ao estado atual | livre | nenhuma | CI success 01/11 01:51, commit 9f8cbab |
+| zqea-verify | sem dívida medida | livre | nenhuma | CI success 16/11 01:31, commit fedc85d |
+| zy-ai-rag | sem dívida medida | livre | nenhuma | CI success 10/11 13:59, commit 180f742 |
 | z-anyon-lab | sem dívida medida | livre | nenhuma | CI success 01/11 01:54, commit 67d4f08 |
 | quantum-poc | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit 70350aa |
-| zyql-quantum-vulnerability | sem dívida medida | livre | nenhuma | CI success 10/11 14:46, commit 7770941 |
+| zyql-quantum-vulnerability | sem dívida medida: a falha de 10/11 é do workflow manual "Publicar no PyPI", seguida de success no mesmo sha | livre | nenhuma | CI success 10/11 14:46, commit 7770941 |
 | ravi-quantuno | sem dívida medida | livre | nenhuma | CI success 01/11 01:51, commit 23e2969 |
+| ediptec-tasks | sem dívida medida | livre | nenhuma | CI success 24/10 03:12, commit cb3312d |
+| serena-quantum-safe-readiness | sem dívida medida | livre | nenhuma | CI success 23/11 11:08, commit 3c33c14 |
+| serenasolutions | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit 6c2f2ce |
+| serenasolutions.github.io | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit cd6553b |
 
 ## Travas
 
-Nenhuma ativa. Nenhuma expirada por R2 nesta rodada, porque não havia trava
-registrada com mais de 6 horas. A trava do `zephirum-lang` foi encerrada pelo
-próprio resultado: a publicação aconteceu.
+Nenhuma ativa. Nenhuma expirada por R2, porque não havia trava registrada.
 
 ## Ordem do dia
 
-1. *Próximo da fila*: `equipe-orquestracao`, único item com dívida medida e único
-   CI vermelho do escopo, há quatro execuções seguidas
-2. Fechado nesta rodada: `the-zyql-zephirum-code`, link Zenodo vivo, verificado em
-   DataCite, doi.org e página do registro. Commit 7e3a5ec
-3. Depois: nenhum item livre com dívida. Os demais 17 estão sem dívida medida
-4. Medicao da Fabrica de Aplicacoes Derivadas em 02/12 20:1x, escopo de 11 repositorios: suites executadas em qsr-crypto-gate (6 passed), zyql-quantum-vulnerability (15), zq-ir (13 + 6 skipped), zqea-verify (4), z-anyon-lab (1); workflows lidos em zqea-guardian, zqea-seal, zy-ai-rag e ravi-quantuno, todos com teste efetivo. Nenhum outro defeito medido no escopo
-4. *Bloqueado esperando a mantenedora*: nenhum. O único bloqueio da rodada
-   anterior, a publicação do 2.5.10, foi resolvido
+1. *Próximo da fila*: `equipe-orquestracao`. Único item com dívida medida e único
+   CI vermelho do escopo, cinco execuções seguidas. A correção é de infraestrutura
+   de CI: ou o workflow checa out o `zephirum-lang` em `zl`, ou instala o pacote
+   publicado e remove o `PYTHONPATH` relativo
+2. *Travados*: nenhum
+3. *Bloqueado esperando a mantenedora*: nenhum
+4. *Dependência*: a cadeia linguagem, Isthmus, QuanSo e aplicações está verde nos
+   quatro elos, então nada fica bloqueado por R4 nesta rodada
 
 ## Fora do escopo do ecossistema
 
@@ -87,14 +105,11 @@ livre.
 
 Ressalvas registradas:
 
-1. `quanso-os` relata 264 passed e 37 skipped; a medição de hoje dá 281 passed e
-   20 skipped. A substância (0 failed) confere e o estado é melhor que o relatado,
-   mas o número publicado não reproduz. Fonte provável: dependência presente no
-   ambiente da fábrica e ausente quando o relatório foi escrito
-2. `isthmus` relata 105 chamadas hostis na biblioteca e 10 no MCP. A contagem
-   exata não reproduz por grep (9 funções de teste, 53 parênteses). O que está
-   provado é o efeito: revertendo o código e mantendo o teste, a suíte falha em 30
-   pontos. A contagem fica como número não reproduzido
+1. `quanso-os` relata 264 passed e 37 skipped; a medição de 03/12 dá 281 passed e
+   20 skipped, confirmando a auditoria. O número publicado fica corrigido nesta fila
+2. `isthmus` relata 105 chamadas hostis na biblioteca e 10 no MCP. A contagem exata
+   não reproduz por grep. O que está provado é o efeito: revertendo o código e
+   mantendo o teste, a suíte falha em 30 pontos
 3. `zephirum-lang` não roda a suíte em clone limpo sem instalar dependências
    (`zephirum_core` ausente, import de `cudaq_backend`). O item auditado era a
    publicação no PyPI, que confere
