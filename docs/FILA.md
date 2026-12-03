@@ -43,7 +43,7 @@ Universo medido: 25 repositórios do escopo, 24 com CI verde e 1 vermelho.
 | quanso-os | sem dívida medida: CI success em 12b6a4c | concluido | Fabrica do QuanSo, liberada | suíte *281 passed, 20 skipped, 37 subtests* (corrigido de 264/37) |
 | imutq | sem dívida medida: CI success em 4435b20 (03/12 00:00), merge do PR #4 | concluido | Fabrica de Aplicacoes Derivadas, liberada | suíte 38 passed + 11 skipped em clone limpo; 11 skips declarados: binário Rust e Intel SDK ausentes |
 | zq-gate | sem dívida medida: CI success em 5af316a | concluido | Fabrica de Aplicacoes Derivadas, liberada | auditoria de 02/12: mutação derruba 3 testes |
-| decision-receipt | sem dívida medida | travado | Fabrica do Isthmus | CI success 01/11 01:51, commit f3b7b68 |
+| decision-receipt | fronteira hostil provada por teste: 45 chamadas invalidas em 5 funcoes, 0 excecoes cruas | concluido | Fabrica do Isthmus, liberada | suite 15 passed em clone limpo (antes 9), commit 71f0201 |
 | zeph-bridges | *falso verde medido*: CI era success porque o workflow declarava tipo=nenhum (sem pyproject nem setup.py), então a suíte nunca rodava. Corrigido em 4fe667c | concluido | Fabrica da Linguagem, liberada | suíte 5 passed + 1 skipped em clone limpo, antes 1 failed + 5 passed; o skip é o cirq ausente, declarado por importorskip | CI success 20/11 13:28, commit 2fdd021 |
 | pennylane-zephirum | sem dívida medida | livre | nenhuma | CI success 20/11 13:28, commit b97735b |
 | zephirum | ponteiro para o repositório canônico | livre | nenhuma | CI success 20/11 13:28, commit 7dae070 |
