@@ -37,5 +37,36 @@ class TestVersao(unittest.TestCase):
         self.assertGreaterEqual(int(achado.group(1)), 100)
 
 
+class TestChangelogAcompanhaAVersao(unittest.TestCase):
+    """O CHANGELOG nao pode ficar para tras da versao publica.
+
+    Motivo: em 04/12/2026 o pacote anunciava 1.0.0 e o CHANGELOG parava em 0.1.1.
+    Versao publica sem entrada no CHANGELOG e a mesma divergencia de credibilidade
+    que a guarda de README ja combate, so que na fonte que o usuario le primeiro.
+    """
+
+    def test_changelog_tem_entrada_para_a_versao_atual(self):
+        texto = (RAIZ / "CHANGELOG.md").read_text()
+        versao = isthmus.__version__
+        tem_entrada = re.search(r"^##\s+" + re.escape(versao) + r"\b", texto, re.MULTILINE)
+        tem_nao_publicado = re.search(r"^##\s+N[ãa]o publicado", texto, re.MULTILINE | re.IGNORECASE)
+        self.assertTrue(
+            tem_entrada or tem_nao_publicado,
+            f"CHANGELOG sem entrada para {versao} e sem secao 'Nao publicado'. "
+            "Publique a entrada antes de anunciar a versao.",
+        )
+
+    def test_changelog_comeca_pela_entrada_mais_nova(self):
+        texto = (RAIZ / "CHANGELOG.md").read_text()
+        titulos = re.findall(r"^##\s+(.+)$", texto, re.MULTILINE)
+        self.assertTrue(titulos, "CHANGELOG sem titulos de versao")
+        primeiro = titulos[0].lower()
+        versao = isthmus.__version__
+        self.assertTrue(
+            versao in titulos[0] or "não publicado" in primeiro or "nao publicado" in primeiro,
+            f"primeira entrada do CHANGELOG e '{titulos[0]}', nao {versao} nem 'Nao publicado'",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
