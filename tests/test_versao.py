@@ -7,7 +7,10 @@ publico que diverge do codigo e erro de credibilidade, nao de digitacao.
 """
 import pathlib
 import re
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10
+    import tomli as tomllib
 import unittest
 
 import isthmus
