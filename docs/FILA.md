@@ -113,3 +113,31 @@ Ressalvas registradas:
 3. `zephirum-lang` não roda a suíte em clone limpo sem instalar dependências
    (`zephirum_core` ausente, import de `cudaq_backend`). O item auditado era a
    publicação no PyPI, que confere
+
+## Auditoria independente, 03/12/2026 22:0x
+
+Auditor não escreveu o código auditado. Nenhum relatório de fábrica foi usado como
+evidência: cada linha vem de clone do remoto e de suíte executada. Janela: commits
+de 02/12 22:00 a 03/12 22:00 (BRT).
+
+| Item | Commit na fonte | Suíte no clone limpo | Mutação (código revertido, teste mantido) | Número citado | Veredito |
+| --- | --- | --- | --- | --- | --- |
+| qsr-crypto-gate | 24a2442d existe | 7 passed em 0,39 s | reverte `gate.py`: 1 failed (test_fail_on_invalido_recusa) | 7 passed bate | verificado |
+| decision-receipt | 71f0201 existe | 15 passed em 0,49 s | não aplicável: o commit é só de teste, não há código para reverter | 15 passed bate | verificado |
+| zeph-bridges | 4fe667c2 existe | 5 passed, 1 skipped em 0,15 s | reverte o portão: falha por `ModuleNotFoundError: cirq`, que é ausência de ambiente e não regressão | 5+1 bate | verificado, mutação inconclusiva por ambiente |
+| imutq | 4435b20 existe | 38 passed, 11 skipped em 0,31 s | não aplicável ao merge de PR | 38+11 bate | verificado |
+| .env fora do versionamento | 890dbe4, 3aab676, 1f92812, 72de152 existem | n/a | varredura por árvore da API: 0 `.env` versionados em 40 repositórios, era 4 | n/a | verificado |
+| isthmus (atualização de fila) | a3d2d48b existe | 124 passed, 3 skipped, 34 subtests em 2,44 s | n/a (commit de documentação) | 124/3/34 bate | verificado |
+
+Resultado: *6 verificados, 0 contraditos, 0 não verificados*. Nenhum item volta
+para livre nesta rodada.
+
+Ressalvas registradas:
+
+1. `decision-receipt` afirma 45 chamadas inválidas em 5 funções. O efeito está
+   provado pela suíte, mas a contagem de 45 não foi conferida por inspeção
+   individual: fica como número não reproduzido
+2. `zeph-bridges` tem o skip do cirq como declarado, mas a mutação não isola a
+   correção do portão, porque o ambiente do auditor não tem `cirq` instalado
+3. `quantasaip` não tem suíte (`no tests ran`): o item de segurança de 02/12 não
+   pode ser auditado por teste, só por inspeção de árvore, que deu limpa
