@@ -44,7 +44,7 @@ Universo medido: 25 repositórios do escopo, 24 com CI verde e 1 vermelho.
 | zq-ir | sem dívida medida | livre | nenhuma | a9e09e1, 10/11 14:45, CI success |
 | zqea-guardian | sem dívida medida | livre | nenhuma | 1b3935b, 01/11 01:54, CI success |
 | zqea-seal | sem dívida medida | livre | nenhuma | 9f8cbab, 01/11 01:51, CI success |
-| zqea-verify | sem dívida medida | livre | nenhuma | fedc85d, 01/11 01:54, CI success |
+| zqea-verify | concluido em 04/12: `--strict-pq` era ignorado (lido de argv[3:]) e recibo legado saia com exit 0; selo ausente imprimia VERIFICADO no rodape. Corrigido em 39b4e71, suíte 4→6 passed | livre | Fábrica de Aplicações (trava registrada na abertura, liberada na entrega) | 39b4e71, 04/12, 6 passed em clone limpo |
 | zy-ai-rag | sem dívida medida | livre | nenhuma | 180f742, 10/11 13:55, CI success |
 | z-anyon-lab | sem dívida medida | livre | nenhuma | 67d4f08, 01/11 01:54, CI success |
 | ediptec-tasks | sem dívida medida | livre | nenhuma | cb3312d, 24/10 03:12, CI success |
