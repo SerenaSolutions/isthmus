@@ -138,6 +138,10 @@ Quatro contratos e dois artefatos completam o vocabulário:
 | CRDS | registro versionado de regras, o campo `profile` do recibo | `canon.PROFILES` |
 | Trim tab | constante declarada do emissor | `receipt.build` |
 | Dispersed fringe sensing | medida da divergência entre duas canonizações | `fringe.fringe` |
+
+O fringe é contrato versionado (`ISTH-FRINGE` v1.0.0), com envelope fixo,
+catálogo `ISTH-FRINGE-*` e juiz trivalente: ver
+`docs/ISTHMUS_fringe_contrato_v1.0.0_2026-11-24.md`.
 | Snowball | dano contíguo, pego pela fase fina | `ISTH-FINE-SEAL` |
 | Shower | dano distribuído, pego pela cadeia | `ISTH-CHAIN-SHOWER` |
 

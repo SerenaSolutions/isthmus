@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Codigos de recusa do Isthmus. Um codigo por motivo, e o motivo vem declarado."""
+"""Codigos do Isthmus. Um codigo por motivo, e o motivo vem declarado.
+
+Todo codigo de recusa comeca com ISTH-. Os codigos ISTH-FRINGE-NO-DRIFT e
+ISTH-FRINGE-DRIFT nomeiam estado do contrato ISTH-FRINGE, nao recusa.
+"""
 
 CODES = {
     "ISTH-PROFILE": "perfil de canonizacao desconhecido",
@@ -20,6 +24,13 @@ CODES = {
     "ISTH-FINE-SEAL": "fase fina: selo nao confere",
     "ISTH-CHAIN-SHOWER": "cadeia rompida: dano distribuido",
     "ISTH-CANON-TIPO": "payload nao serializavel em JSON canonico",
+    "ISTH-FRINGE-TIPO": "entrada do fringe fora do contrato: nao e bytes, str nem canonizacao com bytes",
+    "ISTH-FRINGE-JANELA": "janela de contexto do fringe fora do contrato",
+    "ISTH-FRINGE-CONTRATO": "relatorio do fringe fora do contrato ISTH-FRINGE",
+    "ISTH-FRINGE-VERSAO": "versao do contrato ISTH-FRINGE desconhecida",
+    "ISTH-FRINGE-PERFIL": "perfis de canonizacao declarados divergem entre os dois lados",
+    "ISTH-FRINGE-NO-DRIFT": "bytes canonicos identicos",
+    "ISTH-FRINGE-DRIFT": "bytes canonicos divergentes",
     "ISTH-SAMPLER-FAIL": "backend falhou durante a amostragem",
     "ISTH-SAMPLER-FORMATO": "contagens fora do formato esperado",
     "ISTH-STH-NOT-ALLOWED": "STH nao decide: derivada so sela, verifica e encadeia",
