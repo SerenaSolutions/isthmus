@@ -2,6 +2,27 @@
 
 Formato: versão, data, o que mudou e o que quebra.
 
+## 1.0.0 — 04/12/2026
+
+Alinhamento da versão pública e guarda contra divergência.
+
+### Corrigido
+- `pyproject.toml`, `README.md` e o user-agent dos adaptadores passam a declarar
+  a mesma versão do código (`isthmus.__version__`). Antes, o `pyproject` marcava
+  0.1.1 enquanto o pacote dizia 1.0.0
+- contagem de testes anunciada no README deixa de ser número solto e passa a ter
+  piso verificado pela suíte
+
+### Adicionado
+- `tests/test_versao.py`: guarda que reprova divergência entre `pyproject`,
+  código, README e CHANGELOG
+- `tests/test_integracao_alvos.py`: contrato de recusa por alvo, com execução ao
+  vivo somente sob opt-in explícito
+
+### Não muda
+- nenhuma função pública teve assinatura alterada
+- nenhum código de recusa foi renomeado
+
 ## 0.1.1 — 17/11/2026
 
 Correção de nomenclatura. Ver `docs/ERRATA.md`, entrada E-001.
