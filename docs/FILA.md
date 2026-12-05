@@ -44,7 +44,7 @@ Universo medido: 25 repositórios do escopo, 24 com CI verde e 1 vermelho.
 | zq-ir | sem dívida medida | livre | nenhuma | a9e09e1, 10/11 14:45, CI success |
 | zqea-guardian | sem dívida medida | livre | nenhuma | 1b3935b, 01/11 01:54, CI success |
 | zqea-seal | sem dívida medida | livre | nenhuma | 9f8cbab, 01/11 01:51, CI success |
-| zqea-verify | concluido em 04/12: `--strict-pq` era ignorado (lido de argv[3:]) e recibo legado saia com exit 0; selo ausente imprimia VERIFICADO no rodape. Corrigido em 39b4e71, suíte 4→6 passed | livre | Fábrica de Aplicações (trava registrada na abertura, liberada na entrega) | 39b4e71, 04/12, 6 passed em clone limpo |
+| zqea-verify | concluido em 04/12: `--strict-pq` era ignorado (lido de argv[3:]) e recibo legado saia com exit 0; selo ausente imprimia VERIFICADO no rodape. Corrigido em 39b4e71, suíte 4→6 passed | concluido | Fábrica de Aplicações (trava registrada na abertura, liberada na entrega) | 39b4e71, 04/12, 6 passed em clone limpo. AUDITADO 04/12 por clone limpo: 4 passed no pai, 6 no commit, e com o codigo revertido e os testes mantidos 2 failed. Ressalva: o repo versiona __pycache__/*.pyc |
 | zy-ai-rag | sem dívida medida | livre | nenhuma | 180f742, 10/11 13:55, CI success |
 | z-anyon-lab | sem dívida medida | livre | nenhuma | 67d4f08, 01/11 01:54, CI success |
 | ediptec-tasks | sem dívida medida | livre | nenhuma | cb3312d, 24/10 03:12, CI success |
@@ -72,5 +72,5 @@ Saíram por estarem concluídos e medidos, com commit e suíte:
 | decision-receipt | 71f0201, 03/12 16:04 | 15 passed, fronteira hostil |
 | quanso-os | 12b6a4c, 01/12 20:06 | 281 passed, 20 skipped, 37 subtests |
 | imutq | 4435b20, 03/12 00:00 | 38 passed + 11 skipped |
-| qsr-crypto-gate | 24a2442, 03/12 23:07 | 7 passed, após expor o defeito com teste |
+| qsr-crypto-gate | 24a2442, 03/12 23:07 | 7 passed, após expor o defeito com teste. AUDITADO 04/12: 7 passed em clone limpo, e com o codigo revertido e o teste mantido 1 failed |
 | zq-gate | 5af316a, 01/12 23:06 | mutação derruba 3 testes |
