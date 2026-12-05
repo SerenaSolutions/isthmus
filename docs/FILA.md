@@ -35,7 +35,7 @@ Universo medido: 25 repositórios do escopo, todos com CI verde no branch defaul
 
 | Repositório | Prioridade medida | Estado | Trava | Evidência |
 | --- | --- | --- | --- | --- |
-| zephirum-lang | *prioridade 1*: sem porta de admissao. Busca por `admissao`, `admission` e `ISTH-` no Python de a246094 volta vazia. Campanha hostil de 02/12: 768/3.200 excecoes cruas, *nao remedida hoje* | livre | nenhuma | a246094, 02/12 12:45; CI success; import 2.5.10 ok em clone limpo |
+| zephirum-lang | *prioridade 1*: sem porta de admissao. Busca por `admissao`, `admission` e `ISTH-` no Python de a246094 volta vazia. Campanha hostil de 02/12: 768/3.200 excecoes cruas, *nao remedida hoje* | travado | Fabrica da Linguagem, 05/12 09:10 | a246094, 02/12 12:45; CI success; import 2.5.10 ok em clone limpo |
 | zephirum | ponteiro para o repositório canônico, sem CI por desenho | livre | nenhuma | 7dae070, 20/11 19:30 |
 | pennylane-zephirum | sem dívida medida | livre | nenhuma | b97735b, 20/11 13:28, CI success |
 | zyql-quantum-vulnerability | sem dívida: falha apenas no workflow manual de publicação, com success posterior no mesmo sha | livre | nenhuma | 7770941, 10/11 14:15 |
