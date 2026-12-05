@@ -44,13 +44,34 @@ Universo medido: 25 repositórios do escopo, 24 com CI verde e 1 vermelho.
 | zq-ir | sem dívida medida | livre | nenhuma | a9e09e1, 10/11 14:45, CI success |
 | zqea-guardian | sem dívida medida | livre | nenhuma | 1b3935b, 01/11 01:54, CI success |
 | zqea-seal | sem dívida medida | livre | nenhuma | 9f8cbab, 01/11 01:51, CI success |
-| zqea-verify | concluido em 04/12: `--strict-pq` era ignorado (lido de argv[3:]) e recibo legado saia com exit 0; selo ausente imprimia VERIFICADO no rodape. Corrigido em 39b4e71, suíte 4→6 passed | concluido | Fábrica de Aplicações (trava registrada na abertura, liberada na entrega) | 39b4e71, 04/12, 6 passed em clone limpo. AUDITADO 04/12 por clone limpo: 4 passed no pai, 6 no commit, e com o codigo revertido e os testes mantidos 2 failed. Ressalva: o repo versiona __pycache__/*.pyc |
 | zy-ai-rag | sem dívida medida | livre | nenhuma | 180f742, 10/11 13:55, CI success |
 | z-anyon-lab | sem dívida medida | livre | nenhuma | 67d4f08, 01/11 01:54, CI success |
 | ediptec-tasks | sem dívida medida | livre | nenhuma | cb3312d, 24/10 03:12, CI success |
 | serena-quantum-safe-readiness | sem dívida medida | livre | nenhuma | 3c33c14, 23/11 11:08, CI success |
 | serenasolutions | sem dívida medida | livre | nenhuma | 6c2f2ce, 20/11 13:28, CI success |
 | serenasolutions.github.io | sem dívida medida | livre | nenhuma | cd6553b, 20/11 13:28, CI success |
+
+## Auditoria independente de 04/12
+
+Escopo: itens marcados concluidos nas 24 horas anteriores, conferidos na fonte e nao
+no relatorio de fabrica. Metodo: commit conferido na API do GitHub, clone limpo,
+suite rodada, e reversao seletiva (codigo revertido, testes mantidos) para provar que
+o teste novo depende da correcao.
+
+1. *qsr-crypto-gate*, 24a2442: *verificado*. Commit existe em 03/12 23:07. Suite 7
+   passed em clone limpo. Codigo revertido com teste mantido: 1 failed
+2. *zqea-verify*, 39b4e71: *verificado*. Commit existe em 04/12 23:09. Suite 4
+   passed no pai e 6 no commit, reproduzindo o numero publicado. Codigo revertido
+   com testes mantidos: 2 failed
+
+Contraditos: 0. Nao verificados: 0.
+
+Dois achados de registro, sem efeito sobre o codigo:
+
+1. `zqea-verify` estava com texto de concluido e estado `livre` na coluna. Corrigido
+2. `zqea-verify` versiona `__pycache__/*.pyc`, inclusive .pyc de teste. O revert
+   falhou na primeira tentativa por isso. Nao invalida a correcao, mas suja o diff
+   e pode mascarar resultado
 
 ## Bloqueado, esperando a mantenedora
 
@@ -73,4 +94,5 @@ Saíram por estarem concluídos e medidos, com commit e suíte:
 | quanso-os | 12b6a4c, 01/12 20:06 | 281 passed, 20 skipped, 37 subtests |
 | imutq | 4435b20, 03/12 00:00 | 38 passed + 11 skipped |
 | qsr-crypto-gate | 24a2442, 03/12 23:07 | 7 passed, após expor o defeito com teste. AUDITADO 04/12: 7 passed em clone limpo, e com o codigo revertido e o teste mantido 1 failed |
+| zqea-verify | 39b4e71, 04/12 23:09 | 4 passed no pai, 6 passed no commit, 6 em clone limpo; codigo revertido com testes mantidos: 2 failed |
 | zq-gate | 5af316a, 01/12 23:06 | mutação derruba 3 testes |
