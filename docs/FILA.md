@@ -5,37 +5,37 @@ summary: Quadro vivo com apenas itens acionáveis, medidos pela API do GitHub e 
 
 # Fila
 
-Medição de 04/12/2026, 07:0x, pela API do GitHub e por suíte executada em clone
+Medição de 05/12/2026, 07:0x, pela API do GitHub e por suíte executada em clone
 limpo do remoto. Nenhum número estimado.
-Universo medido: 25 repositórios do escopo, 24 com CI verde e 1 vermelho.
+Universo medido: 25 repositórios do escopo, todos com CI verde no branch default.
 
 ## Mudanças desta rodada
 
-1. `equipe-orquestracao` mantém a prioridade 1 e é a *única dívida medida* do
-   ecossistema. O workflow "Exaustivo - 10.000 casos pela matriz" falhou em *5
-   execuções seguidas* no sha d58ec26 (28/11, 29/11, 30/11, 02/12, 03/12 06:05).
-   Não houve execução em 01/12 nem até as 07:00 de 04/12. A suíte do repositório
-   passa em clone limpo (*146 passed, 12 skipped*), então o defeito é do workflow:
-   `PYTHONPATH: ".:../zl/src"` aponta para um diretório que o runner nunca cria,
-   porque `zephirum-lang` não é checado out como `zl`
-2. `isthmus` recebeu 6de82a6 (04/12 01:04, auditoria de 03/12). CI success. Suíte
-   medida hoje: *124 passed, 3 skipped, 34 subtests*
-3. `zeph-bridges` recebeu 4fe667c (03/12 12:07), que corrige o falso verde do
-   portão. CI success, sem dívida
-4. `zyql-quantum-vulnerability` reconfirmado como *não dívida*: o `failure` que
-   aparece nos check-runs do sha 7770941 é o workflow manual "Publicar no PyPI" de
-   10/11 14:41, com *success* às 14:46 no mesmo sha. O CI de código é verde
-5. `ravi-quantuno` reconfirmado como *não dívida*: os `cancelled` são duplicatas do
-   `pages build and deployment` no mesmo sha. `ravi-quantuno self-test` é success
-6. *Nove itens concluídos saíram do quadro ativo*, conforme ordem da mantenedora.
-   Ficam no registro final deste documento, não na fila
-7. *Nenhuma trava estava registrada*, portanto nenhuma expirou por R2
+1. *`equipe-orquestracao` saiu do quadro ativo*: a única dívida medida do
+   ecossistema foi fechada em 3cb98dd (04/12 14:10), que remove o `PYTHONPATH`
+   fantasma e instala `requirements-ci.txt`. O workflow "Exaustivo - 10.000
+   casos" passou a *success* em 04/12 14:10 e 14:14. Suíte medida hoje em clone
+   limpo: *146 passed, 12 skipped*
+2. *`zephirum-lang` assume a prioridade 1*, por ordem de dependência: é a
+   linguagem, e a dívida é dela. Medição de hoje no sha a246094: *nenhum* código
+   de admissão ou recusa `ISTH-*` no repositório (busca por `admissao`,
+   `admission` e `ISTH-` em todo o Python, resultado vazio). A campanha hostil de
+   02/12 mediu 768 exceções cruas em 3.200 casos e *não foi remedida hoje*: o
+   número é herdado, com data, e o fato novo é a ausência da porta no remoto
+3. `isthmus` recebeu 510a139 (05/12 02:45), que corrige BUDGET-001 e CANON-001
+   da auditoria externa. CI success. Suíte hoje: *135 passed, 3 skipped*
+4. `zq-ir` recebeu 8c5eac0 (05/12 02:45), que corrige MATH-001: a margem de
+   Bonferroni crescia ao contrário. CI success. Suíte hoje: *13 passed, 6 skipped*
+5. `imutq` recebeu a5c6611 (04/12 16:22), extensão 0.2.1. Sanidade success.
+   Suíte hoje: *38 passed, 11 skipped*
+6. *Nenhuma trava estava registrada*, portanto nenhuma expirou por R2
+7. Nenhum item novo entrou no quadro ativo nesta rodada
 
 ## Quadro ativo
 
 | Repositório | Prioridade medida | Estado | Trava | Evidência |
 | --- | --- | --- | --- | --- |
-| equipe-orquestracao | workflow "Exaustivo - 10.000 casos" vermelho em *5 execuções seguidas* no sha d58ec26, a última em 03/12 06:05. Causa: 488/10.000 falhas por `ModuleNotFoundError: zephirum`, PYTHONPATH `../zl/src` inexistente no runner | livre | nenhuma | suíte local *146 passed, 12 skipped* em 04/12; defeito é do workflow, não do código |
+| zephirum-lang | *prioridade 1*: sem porta de admissao. Busca por `admissao`, `admission` e `ISTH-` no Python de a246094 volta vazia. Campanha hostil de 02/12: 768/3.200 excecoes cruas, *nao remedida hoje* | livre | nenhuma | a246094, 02/12 12:45; CI success; import 2.5.10 ok em clone limpo |
 | zephirum | ponteiro para o repositório canônico, sem CI por desenho | livre | nenhuma | 7dae070, 20/11 19:30 |
 | pennylane-zephirum | sem dívida medida | livre | nenhuma | b97735b, 20/11 13:28, CI success |
 | zyql-quantum-vulnerability | sem dívida: falha apenas no workflow manual de publicação, com success posterior no mesmo sha | livre | nenhuma | 7770941, 10/11 14:15 |
@@ -75,8 +75,7 @@ Dois achados de registro, sem efeito sobre o codigo:
 
 ## Bloqueado, esperando a mantenedora
 
-1. *PR externo Qiskit #1470* (`isthmus`): pronto, sem rebase feito. R6 exige aval
-   da mantenedora para abrir ou atualizar PR externo. Não é oferecido a fábrica
+1. *PR externo Qiskit #1470* (`isthmus`): pronto, sem rebase feito, e agora *6 commits atrás* da main (a main avançou para 510a139). R6 exige aval da mantenedora para atualizar PR externo. Não é oferecido a fábrica
 2. *Documento ZSKC*: depende de decisão de escopo e ambição da mantenedora
 3. *Cadência das rotinas*: depende de decisão dela
 
@@ -96,3 +95,7 @@ Saíram por estarem concluídos e medidos, com commit e suíte:
 | qsr-crypto-gate | 24a2442, 03/12 23:07 | 7 passed, após expor o defeito com teste. AUDITADO 04/12: 7 passed em clone limpo, e com o codigo revertido e o teste mantido 1 failed |
 | zqea-verify | 39b4e71, 04/12 23:09 | 4 passed no pai, 6 passed no commit, 6 em clone limpo; codigo revertido com testes mantidos: 2 failed |
 | zq-gate | 5af316a, 01/12 23:06 | mutação derruba 3 testes |
+| equipe-orquestracao | 3cb98dd, 04/12 14:10 | 146 passed, 12 skipped; exaustivo success |
+| imutq | a5c6611, 04/12 16:22 | 38 passed, 11 skipped |
+| isthmus | 510a139, 05/12 02:45 | 135 passed, 3 skipped; corrige BUDGET-001 e CANON-001 |
+| zq-ir | 8c5eac0, 05/12 02:45 | 13 passed, 6 skipped; corrige MATH-001 |
