@@ -6,8 +6,12 @@ from .errors import Refusal
 
 def _dump(payload):
     try:
-        return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
-    except (TypeError, ValueError) as e:
+        return json.dumps(payload, sort_keys=True, separators=(",", ":"),
+                          ensure_ascii=True, allow_nan=False)
+    except ValueError:
+        raise Refusal("ISTH-CANON-NUMERO",
+                      "NaN ou Infinity nao pertencem ao JSON estrito (RFC 8259)")
+    except TypeError as e:
         raise Refusal("ISTH-CANON-TIPO", f"{type(e).__name__}: {e}") from e
 
 
