@@ -7,18 +7,37 @@ publico que diverge do codigo e erro de credibilidade, nao de digitacao.
 """
 import pathlib
 import re
-import tomllib
 import unittest
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10: tomllib so entra na stdlib no 3.11
+    tomllib = None
 
 import isthmus
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 
 
+def _versao_do_pyproject(texto):
+    """Le project.version sem depender de tomllib no 3.10.
+
+    No 3.11+ usa o parser de verdade. No 3.10 le apenas a chave que interessa,
+    dentro da secao [project], que e tudo que esta guarda precisa conferir.
+    """
+    if tomllib is not None:
+        return tomllib.loads(texto)["project"]["version"]
+    secao = texto.split("[project]", 1)[1]
+    achado = re.search(r'^version\s*=\s*"([^"]+)"', secao, re.M)
+    if achado is None:
+        raise AssertionError("pyproject sem project.version")
+    return achado.group(1)
+
+
 class TestVersao(unittest.TestCase):
     def test_pyproject_igual_ao_codigo(self):
-        dados = tomllib.loads((RAIZ / "pyproject.toml").read_text())
-        self.assertEqual(dados["project"]["version"], isthmus.__version__)
+        versao = _versao_do_pyproject((RAIZ / "pyproject.toml").read_text())
+        self.assertEqual(versao, isthmus.__version__)
 
     def test_readme_anuncia_a_versao_correta(self):
         texto = (RAIZ / "README.md").read_text()
@@ -35,6 +54,19 @@ class TestVersao(unittest.TestCase):
         achado = re.search(r"(\d+)\s+testes", texto)
         self.assertIsNotNone(achado, "README sem contagem de testes")
         self.assertGreaterEqual(int(achado.group(1)), 100)
+
+
+class TestFallbackDoTomllib(unittest.TestCase):
+    def test_caminho_3_10_concorda_com_o_parser(self):
+        texto = (RAIZ / "pyproject.toml").read_text()
+        global tomllib
+        guardado = tomllib
+        try:
+            tomllib = None
+            pela_regex = _versao_do_pyproject(texto)
+        finally:
+            tomllib = guardado
+        self.assertEqual(pela_regex, isthmus.__version__)
 
 
 class TestChangelogAcompanhaAVersao(unittest.TestCase):
