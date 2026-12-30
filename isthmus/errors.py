@@ -27,6 +27,9 @@ CODES = {
     "ISTH-SAMPLER-FORMATO": "contagens fora do formato esperado",
     "ISTH-STH-NOT-ALLOWED": "STH nao decide: derivada so sela, verifica e encadeia",
     "ISTH-MCP-FALHA": "fronteira MCP capturou falha nao classificada",
+    "ISTH-CALIB-DADOS": "calibracao: perfil de backend incompleto ou implausivel",
+    "ISTH-CALIB-ORCAMENTO": "calibracao: erro estimado acima do orcamento declarado",
+    "ISTH-CALIB-FILA": "calibracao: fila do backend acima do limite aceito",
 }
 
 
