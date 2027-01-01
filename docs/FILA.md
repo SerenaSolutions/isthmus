@@ -99,3 +99,15 @@ Saíram por estarem concluídos e medidos, com commit e suíte:
 | imutq | a5c6611, 04/12 16:22 | 38 passed, 11 skipped |
 | isthmus | 510a139, 05/12 02:45 | 135 passed, 3 skipped; corrige BUDGET-001 e CANON-001 |
 | zq-ir | 8c5eac0, 05/12 02:45 | 13 passed, 6 skipped; corrige MATH-001 |
+
+## Auditoria independente de 31/12
+
+Escopo: itens marcados como concluidos nas 24 horas anteriores (30/12 22:01 a
+31/12 22:01, America/Sao_Paulo), conferidos na fonte e nao no relatorio de fabrica.
+Metodo: leitura do docs/FILA.md no remoto, commits e branches pela API do GitHub.
+
+Nenhum item. Verificados: 0. Contraditos: 0. Nao verificados: 0.
+
+A ultima atualizacao deste arquivo e de 05/12. O push mais recente no isthmus e a
+branch feat/calibracao (30389fd, 30/12 13:34 UTC, cerca de 35 h antes desta
+auditoria), que nao altera docs/FILA.md e nao foi marcada como concluida.
